@@ -52,9 +52,7 @@ class LAQuerDataset:
         self.upstream_lfqa_path = os.path.join(
             self.root_dir, "LAQuer", "data", "LFQA", "test.json"
         )
-        self.enriched_lfqa_path = os.path.join(
-            self.data_dir, "LFQA", "test.json"
-        )
+        self.lfqa_path = os.path.join(self.data_dir, "LFQA", "test.json")
         self.asqa_path = os.path.join(self.data_dir, "ASQA", "test.json")
 
     def _fetch_liu_query_map(self, target_ids):
@@ -109,8 +107,8 @@ class LAQuerDataset:
         Raises:
             FileNotFoundError: If upstream LAQuer submodule data is missing.
         """
-        if os.path.exists(self.enriched_lfqa_path) and not force:
-            with open(self.enriched_lfqa_path, "r", encoding="utf-8") as f:
+        if os.path.exists(self.lfqa_path) and not force:
+            with open(self.lfqa_path, "r", encoding="utf-8") as f:
                 return json.load(f)
 
         if not os.path.exists(self.upstream_lfqa_path):
@@ -153,24 +151,26 @@ class LAQuerDataset:
                 }
             )
 
-        os.makedirs(os.path.dirname(self.enriched_lfqa_path), exist_ok=True)
-        with open(self.enriched_lfqa_path, "w", encoding="utf-8") as f:
+        os.makedirs(os.path.dirname(self.lfqa_path), exist_ok=True)
+        with open(self.lfqa_path, "w", encoding="utf-8") as f:
             json.dump(enriched_records, f, indent=2)
 
         return enriched_records
 
-    def prepare_asqa(self, sample_size=50, force=False):
+    def prepare_asqa(self, force=False, sample_size=50):
         """
-        Materialize ASQA evaluation split with gold docs.
+        Materialize ASQA evaluation slice with complete reference passages.
 
-        Attempts to load via Hugging Face `datasets` ('din0s/asqa'),
-        falling back to ALCE ASQA benchmark JSON stream.
+        Extracts rich knowledge passages from annotated Wikipedia evidence
+        rather than truncated 'No context provided' short-answer strings,
+        guaranteeing valid premise context for NLI verifier evaluation and
+        error taxonomy classification.
 
         Params:
-            sample_size (int): Number of evaluation instances to sample.
-                Defaults to 50.
             force (bool): If True, regenerates file even if present.
                 Defaults to False.
+            sample_size (int): Number of sequential instances to materialize.
+                Defaults to 50.
 
         Output:
             list of dict: List of ASQA evaluation records.
@@ -179,8 +179,9 @@ class LAQuerDataset:
             with open(self.asqa_path, "r", encoding="utf-8") as f:
                 return json.load(f)
 
-        records = []
+        raw_items = []
 
+        # 1. Primary route: Hugging Face din0s/asqa dev split
         try:
             from datasets import load_dataset
 
@@ -188,47 +189,76 @@ class LAQuerDataset:
             for i, item in enumerate(hf_ds):
                 if i >= sample_size:
                     break
-                gold_docs = []
-                for qa in item.get("qa_pairs", []):
-                    title = qa.get("context", "")
-                    short_ans = ", ".join(qa.get("short_answers", []))
-                    if title:
-                        gold_docs.append({"text": f"{title}: {short_ans}"})
-
-                records.append(
-                    {
-                        "sample_id": f"asqa_dev_{i}",
-                        "question": item.get("ambiguous_question", ""),
-                        "gold_docs": gold_docs,
-                    }
-                )
+                raw_items.append(item)
         except Exception:
-            headers = {
-                "User-Agent": "LAQuerAuditResearch/1.0 (Contact: local)"
-            }
-            req = urllib.request.Request(self.ASQA_URL, headers=headers)
-            try:
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    alce_data = json.loads(resp.read().decode("utf-8"))
-                    for i, item in enumerate(alce_data[:sample_size]):
-                        records.append(
-                            {
-                                "sample_id": item.get(
-                                    "sample_id", f"asqa_alce_{i}"
-                                ),
-                                "question": item.get("question", ""),
-                                "gold_docs": item.get("docs", [])[:3],
-                            }
-                        )
-            except Exception as e:
-                print(f"Warning: Could not fetch ASQA benchmark: {e}")
+            raw_items = []
 
-        if records:
-            os.makedirs(os.path.dirname(self.asqa_path), exist_ok=True)
-            with open(self.asqa_path, "w", encoding="utf-8") as f:
-                json.dump(records, f, indent=2)
+        # 2. Fallback route: Princeton ALCE repository benchmark file
+        if not raw_items:
+            import urllib.request
 
-        return records
+            url = (
+                "https://raw.githubusercontent.com/princeton-nlp/ALCE/"
+                "main/data/eval_data/asqa_eval_bm25.json"
+            )
+            req = urllib.request.Request(
+                url, headers={"User-Agent": "Mozilla/5.0"}
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                alce_data = json.loads(resp.read().decode("utf-8"))
+            raw_items = alce_data[:sample_size]
+
+        formatted_records = []
+        for i, item in enumerate(raw_items):
+            q_text = (
+                item.get("ambiguous_question")
+                or item.get("question")
+                or ""
+            ).strip()
+
+            gold_docs = []
+            seen_texts = set()
+
+            # Priority 1: Extract full knowledge passages from annotations
+            for ann in item.get("annotations", []):
+                for kn in ann.get("knowledge", []):
+                    content = kn.get("content", "").strip()
+                    if content and content != "No context provided":
+                        if content not in seen_texts:
+                            seen_texts.add(content)
+                            gold_docs.append({"text": content})
+
+            # Priority 2: Extract reference passages from ALCE docs
+            if not gold_docs and "docs" in item:
+                for doc in item.get("docs", [])[:5]:
+                    doc_text = doc.get("text", "").strip()
+                    if doc_text and doc_text not in seen_texts:
+                        seen_texts.add(doc_text)
+                        gold_docs.append({"text": doc_text})
+
+            # Priority 3: Extract substantive qa_pairs contexts
+            if not gold_docs:
+                for qa in item.get("qa_pairs", []):
+                    ctx = qa.get("context", "").strip()
+                    if ctx and ctx != "No context provided":
+                        if ctx not in seen_texts:
+                            seen_texts.add(ctx)
+                            gold_docs.append({"text": ctx})
+
+            formatted_records.append(
+                {
+                    "sample_id": f"asqa_dev_{i}",
+                    "question": q_text,
+                    "gold_docs": gold_docs,
+                    "num_gold_docs": len(gold_docs),
+                }
+            )
+
+        os.makedirs(os.path.dirname(self.asqa_path), exist_ok=True)
+        with open(self.asqa_path, "w", encoding="utf-8") as f:
+            json.dump(formatted_records, f, indent=2)
+
+        return formatted_records
 
     def load_lfqa(self):
         """
@@ -256,12 +286,12 @@ class LAQuerDataset:
             dict: Summary of prepared dataset sample counts and paths.
         """
         lfqa_data = self.prepare_lfqa(force=False)
-        asqa_data = self.prepare_asqa(sample_size=50, force=False)
+        asqa_data = self.prepare_asqa(force=False, sample_size=50)
 
         return {
             "lfqa_count": len(lfqa_data),
             "asqa_count": len(asqa_data),
-            "lfqa_path": self.enriched_lfqa_path,
+            "lfqa_path": self.lfqa_path,
             "asqa_path": self.asqa_path,
         }
 

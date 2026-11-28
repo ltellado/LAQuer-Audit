@@ -4,815 +4,913 @@
     "question": "Who has the highest goals in world football?",
     "gold_docs": [
       {
-        "text": "No context provided: Daei, Ali Daei"
+        "text": "Sinclair is the world's all-time leader for international goals scored for men or women with 187 goals, and is one of the most-capped active international footballer with 300 caps."
       },
       {
-        "text": "No context provided: Bican, Josef Bican"
+        "text": "Along with Cristiano Ronaldo, he is the world's joint all-time leading goalscorer in the history of men's international football with 109 goals scored for Iran."
       },
       {
-        "text": "The first player to reach 100 international goals was Italian Elisabetta Vignotto. Abby Wambach scored 100 goals in 9 years, while Christine Sinclair reached the milestone in just under 10 years while Mia Hamm is the youngest player to score 100 international goals at the age of 26 years 185 days. Most played exclusively in the forward position, with Kristine Lilly and Michelle Akers having also played as midfielder. All players scored at a high average rate of more than one goal every three matches. International goals in this list should not include goals scored in penalty-shoot-out; see Penalty shootout (association football). Players who are currently active at international level are indicated in bold type background.: Sinclair, Christine Sinclair"
+        "text": "Ronaldo holds the records for most goals (134) and assists (42) in the Champions League, most goals in the European Championship (14), and is currently tied with Ali Daei for most international goals (109)."
+      },
+      {
+        "text": "FIFA, the international governing body of football, have never released a list detailing the highest goalscorers and do not keep official records;[6][7] in 2020, they recognised Bican, an Austrian-Czech dual international who played between the 1930s and the 1950s,[8] as the record scorer with an estimated 805 goals,[9][10] while CNN, the BBC, France 24, and O Jogo all acknowledge that Bican's tally of 805 includes goals scored for reserve teams and in unofficial international matches."
       }
-    ]
+    ],
+    "num_gold_docs": 4
   },
   {
     "sample_id": "asqa_dev_1",
     "question": "Who is the original artist of sound of silence?",
     "gold_docs": [
       {
-        "text": "Sounds of Silence is the second studio album by Simon & Garfunkel, released on January 17, 1966. The album's title is a slight modification of the title of the duo's first major hit, \"The Sound of Silence\", which originally was released as \"The Sounds of Silence\". The song had earlier been released in an acoustic version on the album \"Wednesday Morning, 3 A.M.\", and later on the soundtrack to the movie \"The Graduate\". Without the knowledge of Paul Simon or Art Garfunkel, electric guitars, bass and drums were overdubbed by Columbia Records staff producer Tom Wilson on June 15, 1965. This new version was released as a single in September 1965, and opens the album.: Simon & Garfunkel, Paul Simon and Art Garfunkel, Art Garfunkel, Paul Simon"
+        "text": "Wednesday Morning, 3 A.M. was re-released in January 1966 (to capitalize on their newly found radio success because of the overdubbing of the song \"The Sound of Silence\" in June 1965, adding electric guitars, bass guitar and a drum kit), and reached No. 30 on the Billboard 200...The album was produced by Tom Wilson and engineered by Roy Halee between March 10\u201331, 1964."
       },
       {
-        "text": "Sounds of Silence is the second studio album by Simon & Garfunkel, released on January 17, 1966. The album's title is a slight modification of the title of the duo's first major hit, \"The Sound of Silence\", which originally was released as \"The Sounds of Silence\". The song had earlier been released in an acoustic version on the album \"Wednesday Morning, 3 A.M.\", and later on the soundtrack to the movie \"The Graduate\". Without the knowledge of Paul Simon or Art Garfunkel, electric guitars, bass and drums were overdubbed by Columbia Records staff producer Tom Wilson on June 15, 1965. This new version was released as a single in September 1965, and opens the album.: Simon & Garfunkel, Paul Simon and Art Garfunkel, Art Garfunkel, Paul Simon"
-      },
-      {
-        "text": "\"Sound of Silence\" is a song performed by Australian recording artist Dami Im. Written by Anthony Egizii and David Musumeci of DNA Songs, it is best known as Australia's entry at the Eurovision Song Contest 2016 which was held in Stockholm, Sweden, where it finished 2nd, receiving a total of 511 points. The song also won the Marcel Bezen\u00e7on Award in the composer category. The song was leaked on 10 March 2016, one day before its initial release date. It is Dami Im's fourth Australian top 20 hit and worldwide, it reached the top 40 in more than six countries after the Eurovision Song Contest 2016 Final.: Dami Im"
+        "text": "A studio audition led to the duo signing a record deal with Columbia Records, and the original acoustic version of the song was recorded in March 1964 at Columbia Studios in New York City and included on their debut album, Wednesday Morning, 3 A.M.. Released on October 19, 1964,[2] the album was a commercial failure and led to the duo disbanding; Simon returned to England, and Art Garfunkel to his studies at Columbia University."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_2",
     "question": "When was the first apple i phone made?",
     "gold_docs": [
       {
-        "text": "On January 9, 2007, Steve Jobs announced the first iPhone at the Macworld convention, receiving substantial media attention. Jobs announced that the first iPhone would be released later that year. On June 29, 2007, the first iPhone was released.: June 29, 2007"
+        "text": "The iPhone was released in the United States on June 29, 2007 at the price of $499 for the 4 GB model and $599 for the 8 GB model, both requiring a 2-year contract.[12]"
       },
       {
-        "text": "The history of the iPhone began with a request from Apple Inc. CEO Steve Jobs to the company's engineers, asking them to investigate the use of touchscreen devices and tablet computers (which later came to fruition with the iPad). Many have noted the device's similarities to Apple's previous touch-screen portable device, the Newton MessagePad. Like the MessagePad, the iPhone is nearly all screen. Its form factor is credited to Apple's Chief Design Officer, Jonathan Ive. The iPhone beta was created in 2004 to test the commands of the Apple team, and while technically may have first iPhone ever created, it was never released to the public, so this beta was not considered the true first iPhone. After some trial and error, the first iPhone was officially launched and made accessible to the public in 2007, and this iPhone and was advertised noticeably at the Macworld of that same year. In this first release, the iPhone was accessible in the US, UK, Canada, Germany, Norway, Sweden, Finland, France, Spain, Italy and South Africa.: 2004"
-      },
-      {
-        "text": "On January 9, 2007, Steve Jobs announced the first iPhone at the Macworld convention, receiving substantial media attention. Jobs announced that the first iPhone would be released later that year. On June 29, 2007, the first iPhone was released.: June 29, 2007."
-      },
-      {
-        "text": "The history of the iPhone began with a request from Apple Inc. CEO Steve Jobs to the company's engineers, asking them to investigate the use of touchscreen devices and tablet computers (which later came to fruition with the iPad). Many have noted the device's similarities to Apple's previous touch-screen portable device, the Newton MessagePad. Like the MessagePad, the iPhone is nearly all screen. Its form factor is credited to Apple's Chief Design Officer, Jonathan Ive. The iPhone beta was created in 2004 to test the commands of the Apple team, and while technically may have first iPhone ever created, it was never released to the public, so this beta was not considered the true first iPhone. After some trial and error, the first iPhone was officially launched and made accessible to the public in 2007, and this iPhone and was advertised noticeably at the Macworld of that same year. In this first release, the iPhone was accessible in the US, UK, Canada, Germany, Norway, Sweden, Finland, France, Spain, Italy and South Africa.: 2004."
+        "text": "The iPhone beta was created in 2004 to test the device and its functions."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_3",
     "question": "Who played the weasley brothers in harry potter?",
     "gold_docs": [
       {
-        "text": "Richard Fish appeared as Bill briefly in the film adaptation of \"Harry Potter and the Prisoner of Azkaban\". Domhnall Gleeson, the son of actor Brendan Gleeson (Alastor Moody in the series), plays Bill Weasley in \"Harry Potter and the Deathly Hallows\" and the roller coaster ride \"Harry Potter and the Escape from Gringotts\" at The Wizarding World of Harry Potter \u2013 Diagon Alley in Universal Studios Florida.: Richard Fish"
+        "text": "Dozens of actors of the United Kingdom and Ireland voiced or portrayed characters appearing in the \"Harry Potter\" film series based on the book series by J. K. Rowling. In all the films, Daniel Radcliffe played Harry Potter, Rupert Grint played Ron Weasley and Emma Watson played Hermione Granger."
       },
       {
-        "text": "No context provided: Chris Rankin"
+        "text": "James Andrew Eric Phelps and Oliver Martyn John Phelps (born 25 February 1986) are English actors. They are known for playing Fred and George Weasley in the Harry Potter film series from 2001 to 2011 and have continued to work together as a duo on other projects."
       },
       {
-        "text": "No context provided: James Phelps"
+        "text": "Christopher William Rankin (born 8 November 1983) is a New Zealand-born British actor who is best known for playing Percy Weasley in the Harry Potter film franchise."
       },
       {
-        "text": "Dozens of actors of the United Kingdom and Ireland voiced or portrayed characters appearing in the \"Harry Potter\" film series based on the book series by J. K. Rowling. In all the films, Daniel Radcliffe played Harry Potter, Rupert Grint played Ron Weasley and Emma Watson played Hermione Granger. When they were cast only Radcliffe had previously acted in a film. Complementing them on screen are such actors as Helena Bonham Carter, Jim Broadbent, John Cleese, Robbie Coltrane, Warwick Davis, Ralph Fiennes, Michael Gambon, Brendan Gleeson, Richard Griffiths, Richard Harris, John Hurt, Jason Isaacs, Miriam Margolyes, Helen McCrory, Gary Oldman, Alan Rickman, Fiona Shaw, Maggie Smith, Timothy Spall, Imelda Staunton, David Thewlis, Emma Thompson, and Julie Walters, among others. Thirteen actors have appeared as the same character in all eight films of the series.: Rupert Grint"
+        "text": "Arthur Weasley is the patriarch of the Weasleys, a family of wizards who are considered \"blood traitors\" by Death Eaters for their interest in the Muggle world. He is married to Molly Weasley, with whom he has seven children, including Ron, Harry's best friend."
       },
       {
-        "text": "No context provided: Oliver Phelps"
-      },
-      {
-        "text": "Richard Fish appeared as Bill briefly in the film adaptation of \"Harry Potter and the Prisoner of Azkaban\". Domhnall Gleeson, the son of actor Brendan Gleeson (Alastor Moody in the series), plays Bill Weasley in \"Harry Potter and the Deathly Hallows\" and the roller coaster ride \"Harry Potter and the Escape from Gringotts\" at The Wizarding World of Harry Potter \u2013 Diagon Alley in Universal Studios Florida.: Domhnall Gleeson"
+        "text": "The brothers were played by identical twins James and Oliver Phelps.[1]"
       }
-    ]
+    ],
+    "num_gold_docs": 5
   },
   {
     "sample_id": "asqa_dev_4",
     "question": "How many state parks are there in virginia?",
     "gold_docs": [
       {
-        "text": "No context provided: six"
+        "text": "Virginia opened its entire state park system on June 15, 1936 as a six-park system."
       },
       {
-        "text": "No context provided: 38"
+        "text": "Natural Bridge State Park officially opened on September 24, 2016."
       },
       {
-        "text": "No context provided: 6"
-      },
-      {
-        "text": "No context provided: 38"
+        "text": "Virginia opened its entire state park system on June 15, 1936 as a six-park system. The six original state parks were Seashore State Park (now First Landing State Park), Westmoreland State Park, Staunton River State Park, Douthat State Park, Fairy Stone State Park, and Hungry Mother State Park. The park system now oversees 43 parks."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_5",
     "question": "Who performed at the champions league final 2018?",
     "gold_docs": [
       {
-        "text": "The 2018 UEFA Champions League Final was the final match of the 2017\u201318 UEFA Champions League, the 63rd season of Europe's premier club football tournament organised by UEFA, and the 26th season since it was renamed from the European Cup to the UEFA Champions League. It was played at the NSC Olimpiyskiy Stadium in Kiev, Ukraine on 26 May 2018, between Spanish side and defending champions Real Madrid, who had won the competition in each of the last two seasons, and English side Liverpool.: Real Madrid and Liverpool, Liverpool, Real Madrid"
+        "text": "2CELLOS (stylized 2C\u039eLLOS) are a Croatian cellist duo,[2][3][4] consisting of classically trained cellists, Luka \u0160uli\u0107 and Stjepan Hauser."
       },
       {
-        "text": "Gareth Bale became the first substitute to score two goals in a Champions League final and was named man of the match. His first goal received acclaim as one of the best in Champions League history and was compared to Ronaldo's bicycle kick goal against Juventus in the quarter-final and manager Zinedine Zidane's goal in the 2002 final.: Gareth Bale, Bale"
-      },
-      {
-        "text": "English singer Dua Lipa performed at the opening ceremony preceding the final. Jamaican rapper Sean Paul joined her as a special guest to perform their collaborative song, \"No Lie\". The UEFA Champions League Anthem was performed by Slovenian\u2013Croatian cello duo 2Cellos.: Dua Lipa, Sean Paul, Dua Lipa and Sean Paul"
-      },
-      {
-        "text": "English singer Dua Lipa performed at the opening ceremony preceding the final. Jamaican rapper Sean Paul joined her as a special guest to perform their collaborative song, \"No Lie\". The UEFA Champions League Anthem was performed by Slovenian\u2013Croatian cello duo 2Cellos.: 2Cellos, Luka \u0160uli\u0107 and Stjepan Hauser, Luka \u0160uli\u0107, 2C\u039eLLOS, Stjepan Hauser"
+        "text": "After Liverpool's Sadio Man\u00e9 cancelled out Karim Benzema's opener for Real Madrid, two goals from man of the match Gareth Bale proved the difference in a 3\u20131 win for Real Madrid, making them the first team to win three back-to-back titles in Champions League era and the first since Bayern Munich defeated Saint-\u00c9tienne in the 1976 European Cup Final; it was additionally their fourth title in five seasons and their 13th European Cup overall."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_6",
     "question": "Who killed the man in thelma and louise?",
     "gold_docs": [
       {
-        "text": "No context provided: Louise Elizabeth Sawyer, Louise"
+        "text": "In a fit of rage, Louise shoots Harlan in the chest, killing him instantly."
       },
       {
-        "text": "No context provided: Susan Sarandon, Susan Abigail Sarandon"
+        "text": "Thelma & Louise is a 1991 American female buddy road crime film directed by Ridley Scott and written by Callie Khouri."
       },
       {
-        "text": "No context provided: Louise Elizabeth Sawyer, Louise"
-      },
-      {
-        "text": "No context provided: Susan Sarandon"
+        "text": "It stars Geena Davis as Thelma and Susan Sarandon as Louise, two friends who embark on a road trip that ends up in unforeseen circumstances."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_7",
     "question": "Who plays charlie on it's always sunny?",
     "gold_docs": [
       {
-        "text": "No context provided: Charlie Kelly"
-      },
-      {
-        "text": "Charles Rutherford Kelly is a fictional character on the FX series \"It's Always Sunny in Philadelphia\", portrayed by Charlie Day. Charlie is co-owner at Paddy's (although he later sells his shares) and a childhood friend of Mac and Dennis. He is also Frank's roommate and possible biological child (\"\"Dennis and Dee Get a New Dad\"\"). He is addicted to various harmful substances (such as glue and alcohol), and is called illiterate by their peers (\"\"The Gang Gives Back\"\"). : Charlie Day"
+        "text": "Charles Peckham Day (born February 9, 1976)[1] is an American actor, screenwriter, producer, and comedian. He is best known for playing Charlie Kelly on the sitcom It's Always Sunny in Philadelphia (2005\u2013present), for which he was nominated for a Critics' Choice Television Award and a Satellite Award in 2011."
       }
-    ]
+    ],
+    "num_gold_docs": 1
   },
   {
     "sample_id": "asqa_dev_8",
     "question": "How many times have the lakers won the finals?",
     "gold_docs": [
       {
-        "text": "No context provided: 16"
+        "text": "The Lakers are one of the most successful teams in the history of the NBA, and have won 17 NBA championships, tied with the Boston Celtics for the most in NBA history.[10]"
       },
       {
-        "text": "No context provided: 16"
+        "text": "In 2020, the Lakers\u2014led by LeBron James, Anthony Davis, and coach Frank Vogel\u2014secured their 17th championship, tying the Celtics for the most titles in NBA history.[14]"
       },
       {
-        "text": "No context provided: 16"
+        "text": "The Los Angeles Lakers are an American professional basketball team based in Los Angeles. The Lakers compete in the National Basketball Association (NBA) as a member of the league's Western Conference Pacific Division."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_9",
     "question": "How many states in india are under congress?",
     "gold_docs": [
       {
-        "text": "No context provided: 7"
+        "text": "India is a federal union comprising 28 states and 8 union territories,[1] for a total of 36 entities."
       },
       {
-        "text": "No context provided: 5"
+        "text": "Unlike the states of India, which have their own governments, union territories are federal territories governed, in part or in whole, by the Union Government of India."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_10",
     "question": "Who is fruma sarah in fiddler on the roof?",
     "gold_docs": [
       {
-        "text": "No context provided: Ruth Madoc"
+        "text": "Fiddler on the Roof is a musical with music by Jerry Bock, lyrics by Sheldon Harnick, and book by Joseph Stein, set in the Pale of Settlement of Imperial Russia in or around 1905...Lazar's formidable late wife, Fruma-Sarah, rises from her grave to warn, in graphic terms, of severe retribution if Tzeitel marries Lazar."
       },
       {
-        "text": "No context provided: Carol Sawyer Yussel"
+        "text": "Ruth Madoc as Fruma-Sarah, the butcher's late wife"
       },
       {
-        "text": "No context provided: a ghostly depiction of the late wife of Lazar Wolf"
+        "text": "Jessica Vosk (born September 30, 1983) is an American singer and actress, known for her work in musical theater...She then played Fruma Sarah in the 2015\u20132016 Broadway Revival of Fiddler on the Roof."
       },
       {
-        "text": "No context provided: Jessica Vosk"
+        "text": "The original Broadway production of the show, which opened in 1964, had the first musical theatre run in history to surpass 3,000 performances."
+      },
+      {
+        "text": "Fiddler on the Roof was theatrically released on November 3, 1971, by United Artists to critical and commercial success."
+      },
+      {
+        "text": "Jessica Vosk (born September 30, 1983) is an American singer and actress, known for her work in musical theater."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_11",
     "question": "When did toronto host the mlb all-star game?",
     "gold_docs": [
       {
-        "text": "No context provided: July 9, 1991"
-      },
-      {
-        "text": "No context provided: 1991 Major League Baseball All-Star Game, the 62nd playing of the midsummer classic"
+        "text": "The venue for each All-Star Game is chosen by an MLB selection committee."
       }
-    ]
+    ],
+    "num_gold_docs": 1
   },
   {
     "sample_id": "asqa_dev_12",
     "question": "What kind of car in to catch a thief?",
     "gold_docs": [
       {
-        "text": "No context provided: Sunbeam Alpine, 1953 Sunbeam Alpine Mk I"
+        "text": "The car driven by Grace Kelly was a metallic blue 1953 Sunbeam Alpine Mk I."
       },
       {
-        "text": "The Series I used a engine and was styled by the Loewy Studios for the Rootes Group. The car made extensive use of components from other Rootes Group vehicles and was built on a modified floorpan from the Hillman Husky estate car. The running gear came mainly from the Sunbeam Rapier, but with front disc brakes replacing the saloon car's drums. An overdrive unit and wire wheels were optional. The suspension was independent at the front using coil springs and at the rear had a live axle and semi-elliptic springing. The Girling-manufactured brakes used discs at the front and drums at the rear. It had dual downdraft carburetors, a soft top that could be hidden by special integral covers and the first available wind-up side windows offered in a British sports car of that time.: Rootes Group"
+        "text": "To Catch a Thief is a 1955 American romantic thriller film directed by Alfred Hitchcock, from a screenplay by John Michael Hayes based on the 1952 novel of the same name by David Dodge."
+      },
+      {
+        "text": "Grace Kelly stars opposite him as his romantic interest in her final film with Hitchcock."
+      },
+      {
+        "text": "The Sunbeam Alpine is a two-seater sports drophead coup\u00e9 that was produced by the Rootes Group from 1953 to 1955, and then 1959 to 1968."
+      },
+      {
+        "text": "The Rootes Group or Rootes Motors Limited was a British automobile manufacturer and, separately, a major motor distributors and dealers business."
       }
-    ]
+    ],
+    "num_gold_docs": 5
   },
   {
     "sample_id": "asqa_dev_13",
     "question": "When did the last season of jersey shore air?",
     "gold_docs": [
       {
-        "text": "On January 25, 2011, it was confirmed that the show had been renewed for a fourth season, to be filmed in Italy during the first half of 2011. The fourth season premiered August 4, 2011. MTV confirmed in June 2011 that the fifth season would return to Seaside Heights.: August 4, 2011"
+        "text": "Filming went from May to June 20, 2011[64] and the fourth season premiered on August 4, 2011. The fourth season aired for 12 episodes and finished airing on October 20, 2011...It premiered on January 5, 2012 and follows the cast returning to Seaside Heights, New Jersey after spending the fourth season in Italy."
       },
       {
-        "text": "No context provided: October 20, 2011"
-      },
-      {
-        "text": "No context provided: January 5, 2012"
-      },
-      {
-        "text": "No context provided: March 15, 2012"
-      },
-      {
-        "text": "No context provided: October 4, 2012"
-      },
-      {
-        "text": "No context provided: December 20, 2012"
+        "text": "Jersey Shore is an American reality television series that ran on MTV from December 3, 2009, to December 20, 2012, in the United States."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_14",
     "question": "What season of greys anatomy was the plane crash?",
     "gold_docs": [
       {
-        "text": "No context provided: season 8"
+        "text": "The eighth season of the American television medical drama Grey's Anatomy, commenced airing on the American Broadcasting Company (ABC) on September 22, 2011, with a special 2-hour episode and ended on May 17, 2012 with the eighth season having a total of 24 episodes."
       },
       {
-        "text": "No context provided: season 11"
+        "text": "Alexandra Caroline Grey,[3] M.D. is a fictional character from ABC's medical drama television series Grey's Anatomy, portrayed by actress Chyler Leigh."
       },
       {
-        "text": "No context provided: 8"
+        "text": "\"Flight\" is the twenty-fourth episode and the season finale of the eighth season of the American television medical drama Grey's Anatomy, and the show's 172nd episode overall."
       },
       {
-        "text": "No context provided: 11"
+        "text": "In the episode, 6 doctors from Seattle Grace Mercy West Hospital who are victims of an aviation accident fight to stay alive, but Dr. Lexie Grey (Chyler Leigh) ultimately dies."
+      },
+      {
+        "text": "\"One Flight Down\" is the twentieth episode of the eleventh season of the American television medical drama Grey's Anatomy, and is the 240th episode overall."
       }
-    ]
+    ],
+    "num_gold_docs": 5
   },
   {
     "sample_id": "asqa_dev_15",
     "question": "Number of branches of oriental bank of commerce in india?",
     "gold_docs": [
       {
-        "text": "On 14 August 2004, OBC amalgamated Global Trust Bank (GTB). GTB was a leading private sector bank in India that was associated with various financial discrepancies leading to a moratorium being imposed by RBI shortly before it merged into OBC. The acquisition brought with it 103 branches, which increased OBC's branch total to 1092. As per March 2018-2019 annual report, it has 2390 branches and 2625 ATMs pan India.: 2390"
-      },
-      {
-        "text": "On 14 August 2004, OBC amalgamated Global Trust Bank (GTB). GTB was a leading private sector bank in India that was associated with various financial discrepancies leading to a moratorium being imposed by RBI shortly before it merged into OBC. The acquisition brought with it 103 branches, which increased OBC's branch total to 1092. As per March 2018-2019 annual report, it has 2390 branches and 2625 ATMs pan India.: 1092"
-      },
-      {
-        "text": "On 30 August 2019, Finance Minister Nirmala Sitharaman announced that the Oriental Bank of Commerce and United Bank of India would be merged with Punjab National Bank. The proposed merger would make Punjab National Bank the second largest public sector bank in the country with assets of and 11,437 branches. MD and CEO of United Bank, Ashok Kumar Pradhan, stated that the merged entity would begin functioning from 1 April 2020 and would operate under a new name.: 11,437"
+        "text": "Oriental Bank of Commerce got merged with Punjab National Bank w.e.f. 1st April'2020. It was headquartered at Gurgaon, Haryana, had 2390 branches and 2625 ATMs across India. (1943\u20132020)\n\nOn 1 April 2020, the bank along with United Bank of India has been merged with Punjab National Bank, making it as the second-largest public sector bank in India."
       }
-    ]
+    ],
+    "num_gold_docs": 1
   },
   {
     "sample_id": "asqa_dev_16",
     "question": "When did the rams go to st louis?",
     "gold_docs": [
       {
-        "text": "The Los Angeles Rams are a professional American football team that plays and competes in the National Football League (NFL). The Rams franchise was founded in 1936 as the Cleveland Rams in the short-lived second American Football League before joining the NFL the next year. In 1946, the franchise moved to Los Angeles. The Rams franchise remained in the metro area until 1994, when they moved to St. Louis, and were known as the St. Louis Rams from 1995 to 2015. The Rams franchise returned to Los Angeles in 2016. This article chronicles the franchise's history during their time in Los Angeles, from playing at the Los Angeles Memorial Coliseum between 1946 and 1979, to playing at Anaheim Stadium (now known as Angel Stadium of Anaheim) in Anaheim from 1980 to 1994, and its return to Southern California beginning with the to season playing temporarily at their old home the Los Angeles Memorial Coliseum before moving to SoFi Stadium in Inglewood in 2020 alongside the Los Angeles Chargers.: 1995"
+        "text": "The Los Angeles Rams are a professional American football team that plays and competes in the National Football League (NFL). The Rams franchise was founded in 1936 as the Cleveland Rams in the short-lived second American Football League before joining the NFL the next year. In 1946, the franchise moved to Los Angeles. The Rams franchise remained in the metro area until 1994, when they moved to St. Louis, and were known as the St. Louis Rams from 1995 to 2015. The Rams franchise returned to Los Angeles in 2016. This article chronicles the franchise's history during their time in Los Angeles, from playing at the Los Angeles Memorial Coliseum between 1946 and 1979, to playing at Anaheim Stadium (now known as Angel Stadium of Anaheim) in Anaheim from 1980 to 1994, and its return to Southern California beginning with the to season playing temporarily at their old home the Los Angeles Memorial Coliseum before moving to SoFi Stadium in Inglewood in 2020 alongside the Los Angeles Chargers."
       },
       {
-        "text": "The Rams\u2019 new stadium was not ready for them when they initially arrived in Missouri, so they were forced to temporarily share Busch Memorial Stadium with the St. Louis Cardinals. Their first game in St. Louis against the New Orleans Saints was played on September 10, 1995 with the Rams winning 17-13. The then- Trans World Dome opened on November 12, 1995 with the home team scoring a 28\u201317 victory against the Carolina Panthers. : September 10, 1995"
+        "text": "The Rams\u2019 new stadium was not ready for them when they initially arrived in Missouri, so they were forced to temporarily share Busch Memorial Stadium with the St. Louis Cardinals. Their first game in St. Louis against the New Orleans Saints was played on September 10, 1995 with the Rams winning 17-13. The then- Trans World Dome opened on November 12, 1995 with the home team scoring a 28\u201317 victory against the Carolina Panthers."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_17",
     "question": "When did the voortrekkers arrive in south africa?",
     "gold_docs": [
       {
-        "text": "The Great Trek (; ) was an eastward migration of Dutch-speaking settlers who travelled by wagon trains from the Cape Colony into the interior of modern South Africa from 1836 onwards, seeking to live beyond the Cape\u2019s British colonial administration. The Great Trek resulted from the culmination of tensions between rural descendants of the Cape's original European settlers, known collectively as \"Boers\", and the British Empire. It was also reflective of an increasingly common trend among individual Boer communities to pursue an isolationist and semi-nomadic lifestyle away from the developing administrative complexities in Cape Town. Boers who took part in the Great Trek identified themselves as \"voortrekkers\", meaning \"pioneers\", \"pathfinders\" (literally \"fore-trekkers\") in Dutch and Afrikaans.: 1836, 1836 onwards"
-      },
-      {
-        "text": "No context provided: February 1835"
+        "text": "They arrived at the sweltering hot bay of Port Natal in February 1835, exhausted after their long journey."
       }
-    ]
+    ],
+    "num_gold_docs": 1
   },
   {
     "sample_id": "asqa_dev_18",
     "question": "Who plays patrick in 10 things i hate about you?",
     "gold_docs": [
       {
-        "text": "10 Things I Hate About You is a 1999 American romantic comedy film directed by Gil Junger and starring Julia Stiles, Heath Ledger, Joseph Gordon-Levitt, and Larisa Oleynik. The screenplay, written by Karen McCullah Lutz and Kirsten Smith, is a modernization of William Shakespeare's late-16th-century comedy \"The Taming of the Shrew\", retold in a late-1990s American high school setting. In the story, new student Cameron (Gordon-Levitt) is smitten with Bianca (Oleynik) and, in order to get around her father's strict rules on dating, attempts to get bad boy Patrick (Ledger) to date Bianca's ill-tempered sister, Kat (Stiles). The film is titled after a poem written by Kat about her bittersweet romance with Patrick. Much of the filming took place in the Seattle metropolitan area, with many scenes shot at Stadium High School in Tacoma.: Heath Andrew Ledger, Heath Ledger, Ledger"
+        "text": "10 Things I Hate About You is a 1999 American romantic comedy film directed by Gil Junger and starring Julia Stiles, Heath Ledger, Joseph Gordon-Levitt, and Larisa Oleynik...In the story, new student Cameron (Gordon-Levitt) is smitten with Bianca (Oleynik) and, in order to get around her father's strict rules on dating, attempts to get bad boy Patrick (Ledger) to date Bianca's ill-tempered sister, Kat (Stiles)."
       },
       {
-        "text": "No context provided: Ethan Peck, Peck, Ethan Gregory Peck"
+        "text": "Heath Andrew Ledger[a] (4 April 1979 \u2013 22 January 2008) was an Australian actor and music video director."
       },
       {
-        "text": "No context provided: Heath Andrew Ledger, Heath Ledger"
+        "text": "When she meets the intense Patrick Verona (Ethan Peck), sparks begin to fly."
       },
       {
-        "text": "No context provided: Ethan Peck, Ethan Gregory Peck"
+        "text": "Ethan Gregory Peck (born March 2, 1986) is an American actor."
+      },
+      {
+        "text": "10 Things I Hate About You is a 1999 American romantic comedy film directed by Gil Junger and starring Julia Stiles, Heath Ledger, Joseph Gordon-Levitt, and Larisa Oleynik."
+      },
+      {
+        "text": "10 Things I Hate About You is an American television sitcom broadcast on ABC Family beginning in 2009. Developed by Carter Covington, the show is a half-hour, single camera series based on the 1999 film of the same name. It premiered on Tuesday, July 7, 2009 at 8 pm."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_19",
     "question": "Microsoft live movie maker is an example of free?",
     "gold_docs": [
       {
-        "text": "No context provided: freeware"
-      },
-      {
-        "text": "Windows Movie Maker (known as Windows Live Movie Maker for the 2009 and 2011 releases) is a discontinued video editing software by Microsoft. It was a part of Windows Essentials software suite and offered the ability to create and edit videos as well as to publish them on OneDrive, Facebook, Vimeo, YouTube, and Flickr.: Video editing software"
+        "text": "Windows Movie Maker (known as Windows Live Movie Maker for the 2009 and 2011 releases) is a discontinued video editing software by Microsoft. It was a part of Windows Essentials software suite and offered the ability to create and edit videos as well as to publish them on OneDrive, Facebook, Vimeo, YouTube, and Flickr."
       }
-    ]
+    ],
+    "num_gold_docs": 1
   },
   {
     "sample_id": "asqa_dev_20",
     "question": "Who is the chief minister of m. p?",
     "gold_docs": [
       {
-        "text": "No context provided: Shivraj Singh Chauhan"
+        "text": "The Chief Minister of Madhya Pradesh is the chief executive of the Indian state of Madhya Pradesh."
       },
       {
-        "text": "Babulal Gaur Yadav (2 June 1929 \u2013 21 August 2019) was an Indian politician from Bharatiya Janata Party (BJP) who served as the 16th Chief Minister of Madhya Pradesh. He was elected in 10 Assembly elections from the seat of Govindpura in Bhopal before retiring from electoral politics in 2018 due to old age.: Babulal Gaur"
+        "text": "Uma Bharti (born 3 May 1959) is an Indian politician and former Chief Minister of Madhya Pradesh...Bharti was appointed the Chief Ministerial candidate of the BJP for the 2003 Assembly polls in Madhya Pradesh."
       },
       {
-        "text": "No context provided: Uma Bharti"
+        "text": "Gaur became the Chief Minister of Madhya Pradesh from 23 August 2004 to 29 November 2005 after her. In November 2005, Shivraj Singh Chouhan succeeded Gaur as the CM.["
       },
       {
-        "text": "No context provided: Shivraj Singh Chauhan"
+        "text": "Uma Bharti (born 3 May 1959) is an Indian politician and former Chief Minister of Madhya Pradesh."
       },
       {
-        "text": "Babulal Gaur Yadav (2 June 1929 \u2013 21 August 2019) was an Indian politician from Bharatiya Janata Party (BJP) who served as the 16th Chief Minister of Madhya Pradesh. He was elected in 10 Assembly elections from the seat of Govindpura in Bhopal before retiring from electoral politics in 2018 due to old age.: Babulal Gaur, Babulal Gaur Yadav"
+        "text": "Babulal Gaur Yadav (2 June 1929 \u2013 21 August 2019) was an Indian politician from Bharatiya Janata Party (BJP) who served as the 16th Chief Minister of Madhya Pradesh."
       },
       {
-        "text": "No context provided: Uma Bharti"
+        "text": "Shivraj Singh Chouhan (born 5 March 1959), often referred to as Mamaji[1] (meaning: Maternal Uncle in English) is an Indian politician and member of the Bharatiya Janata Party. He is the 17th and current Chief Minister of Madhya Pradesh."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_21",
     "question": "Who sings the song for stuck in the middle?",
     "gold_docs": [
       {
-        "text": "\"Stuck in the Middle with You\" (sometimes known as \"Stuck in the Middle\") is a song written by Scottish musicians Gerry Rafferty and Joe Egan and originally performed by their band Stealers Wheel.: Stealers Wheel"
+        "text": "\"Stuck in the Middle with You\"[2][3][4] (sometimes known as \"Stuck in the Middle\")[5] is a song written by Scottish musicians Gerry Rafferty and Joe Egan and originally performed by their band Stealers Wheel."
       },
       {
-        "text": "\"Stuck in the Middle\" was released on Stealers Wheel's 1972 eponymous debut album. Gerry Rafferty provided the lead vocals, with Joe Egan singing harmony. It was produced by Jerry Leiber and Mike Stoller. Rafferty's lyrics are a dismissive tale of a music industry cocktail party written and performed as a parody of Bob Dylan's paranoia (the vocal impression, subject, and styling were so similar, listeners have wrongly attributed the song to Dylan since its release): Gerry Rafferty"
+        "text": "Stuck in the Middle is an American family comedy television series developed by Alison Brown and Linda Videtti Figueiredo and created by Alison Brown that aired on Disney Channel from February 14, 2016 to July 23, 2018."
       },
       {
-        "text": "\"Stuck in the Middle\" was released on Stealers Wheel's 1972 eponymous debut album. Gerry Rafferty provided the lead vocals, with Joe Egan singing harmony. It was produced by Jerry Leiber and Mike Stoller. Rafferty's lyrics are a dismissive tale of a music industry cocktail party written and performed as a parody of Bob Dylan's paranoia (the vocal impression, subject, and styling were so similar, listeners have wrongly attributed the song to Dylan since its release): Joe Egan"
-      },
-      {
-        "text": "No context provided: Clea"
-      },
-      {
-        "text": "No context provided: Sonus"
+        "text": "Clea was an English girl group whose members met on the television show Popstars: The Rivals in 2002."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_22",
     "question": "How many grammy awards does whitney houston have?",
     "gold_docs": [
       {
-        "text": "No context provided: 6"
+        "text": "Whitney Houston has been honored with numerous awards and accolades recognizing her worldwide success through the music and movie industries, including 2 Emmy Awards, 8 Grammy Awards, 14 World Music Awards, 15 Guinness World Records, 16 Billboard Music Awards and 22 American Music Awards. She was inducted into the Rhythm and Blues Music Hall of Fame in 2014 and the Rock and Roll Hall of Fame in 2020."
       },
       {
-        "text": "No context provided: 2"
+        "text": "Whitney Elizabeth Houston (August 9, 1963 \u2013 February 11, 2012) was an American singer and actress."
       },
       {
-        "text": "No context provided: 8"
+        "text": "Whitney Houston has been honored with numerous awards and accolades recognizing her worldwide success through the music and movie industries, including 2 Emmy Awards, 8 Grammy Awards, 14 World Music Awards, 15 Guinness World Records, 16 Billboard Music Awards and 22 American Music Awards."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_23",
     "question": "When was crude oil first discovered in nigeria?",
     "gold_docs": [
       {
-        "text": "The history of oil exploration in Nigeria dates back to 1903 when Nigerian Bitumen Corporation conducted exploratory work in the country, at the onset of World War I the firm's operation were stopped. Due to the lack of technological and financial resources by small oil companies, large oil companies took over the exploration of commercial oil in the country. Thereafter, licenses were given to D'Arcy Exploration Company and Whitehall Petroleum but neither company found oil of commercial value and they returned their licenses in 1923. A new license covering was given to Shell D'arcy Petroleum Development Company of Nigeria, a consortium of Shell and British Petroleum (then known as Anglo-Iranian). The company began exploratory work in 1937. The consortium was granted license to explore oil all over the territory of Nigeria but the acreage allotted to the company in the original license was reduced in 1951 and then between 1955 and 1957. Drilling activities started in 1951 with the first test well drilled in Owerri area. Oil was discovered in non-commercial quantities at Akata, near Eket in 1953. Prior to the Akata find, the company had spent around 6 million pounds on exploratory activities in the country. Shell-BP in the pursuit of commercially available petroleum found oil in Oloibiri, Nigeria in 1956. Other important oil wells discovered during the period were Afam and Bomu in Ogoni territory. Production of crude oil began in 1957 and in 1960, a total of 847,000 tonnes of crude oil was exported. Towards the end of the 1950s, non-British firms were granted license to explore for oil: Mobil in 1955, Tenneco in 1960, Gulf Oil and later Chevron in 1961, Agip in 1962, and Elf in 1962. Prior to the discovery of oil, Nigeria (like many other African countries) strongly relied on agricultural exports to other countries to supply their economy. Many Nigerians thought the developers were looking for palm oil. But after nearly 50 years searching for oil in the country, Shell-BP discovered the oil at Oloibiri in the Niger Delta. The first oil field began production in 1958.: 1953"
+        "text": "Nigeria is the largest oil and gas producer in Africa."
       },
       {
-        "text": "The history of oil exploration in Nigeria dates back to 1903 when Nigerian Bitumen Corporation conducted exploratory work in the country, at the onset of World War I the firm's operation were stopped. Due to the lack of technological and financial resources by small oil companies, large oil companies took over the exploration of commercial oil in the country. Thereafter, licenses were given to D'Arcy Exploration Company and Whitehall Petroleum but neither company found oil of commercial value and they returned their licenses in 1923. A new license covering was given to Shell D'arcy Petroleum Development Company of Nigeria, a consortium of Shell and British Petroleum (then known as Anglo-Iranian). The company began exploratory work in 1937. The consortium was granted license to explore oil all over the territory of Nigeria but the acreage allotted to the company in the original license was reduced in 1951 and then between 1955 and 1957. Drilling activities started in 1951 with the first test well drilled in Owerri area. Oil was discovered in non-commercial quantities at Akata, near Eket in 1953. Prior to the Akata find, the company had spent around 6 million pounds on exploratory activities in the country. Shell-BP in the pursuit of commercially available petroleum found oil in Oloibiri, Nigeria in 1956. Other important oil wells discovered during the period were Afam and Bomu in Ogoni territory. Production of crude oil began in 1957 and in 1960, a total of 847,000 tonnes of crude oil was exported. Towards the end of the 1950s, non-British firms were granted license to explore for oil: Mobil in 1955, Tenneco in 1960, Gulf Oil and later Chevron in 1961, Agip in 1962, and Elf in 1962. Prior to the discovery of oil, Nigeria (like many other African countries) strongly relied on agricultural exports to other countries to supply their economy. Many Nigerians thought the developers were looking for palm oil. But after nearly 50 years searching for oil in the country, Shell-BP discovered the oil at Oloibiri in the Niger Delta. The first oil field began production in 1958.: 1956"
+        "text": "Crude oil from the Niger delta basin comes in two types: light, and comparatively heavy \u2013 the lighter around 36 gravity and the heavier, 20\u201325 gravity."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_24",
     "question": "When was the first fast and furious film made?",
     "gold_docs": [
       {
-        "text": "Development for \"The Fast and the Furious\" arose after Cohen read a \"Vibe\" magazine article in 1998 titled \"Racer X\", which detailed the illegal street racing circuit operating within New York City. After contacting producer Neal H. Moritz, Moritz was able to present the script to Universal Studios, who greenlit \"The Fast and the Furious\" in 2000. Walker was the first actor to sign onto the project, while Diesel initially had to be persuaded to participate in the film, accepting after proposing several script changes.: 2000"
+        "text": "Universal Studios Hollywood is a film studio and theme park in the San Fernando Valley area of Los Angeles County, California."
       },
       {
-        "text": "\"The Fast and the Furious\" was released on June 22, 2001 in North America and ranked #1 at the box office, earning $40,089,015 during its opening weekend. Its widest release was 2,889 theaters. During its run, the film has made a domestic total of $144,533,925 along with an international total of $62,750,000 bringing its worldwide total of $207,283,925 on a budget of $38 million.: 2001"
+        "text": "Rob Cohen (born March 12, 1949) is an American director, producer, and screenwriter of film and television."
+      },
+      {
+        "text": "The film was shot in various locations within Los Angeles and parts of southern California, from July to October 2000."
+      },
+      {
+        "text": "Fast & Furious (also known as The Fast and the Furious) is a media franchise centered on a series of action films that are largely concerned with illegal street racing, heists, spies and betrayal."
+      },
+      {
+        "text": "A tenth and eleventh film are planned, and the main films are collectively known as The Fast Saga."
+      },
+      {
+        "text": "The Fast and the Furious (later also known as Fast & Furious 1) is a 2001 action film directed by Rob Cohen from a screenplay by Gary Scott Thompson, Erik Bergquist, and David Ayer, with the story credited to Thompson. It is the first installment in the Fast & Furious franchise and stars Paul Walker, Vin Diesel, Michelle Rodriguez, Jordana Brewster, Rick Yune, Chad Lindberg, Johnny Strong, and Ted Levine."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_25",
     "question": "Who sang the song i'm coming out?",
     "gold_docs": [
       {
-        "text": "No context provided: Diana Ross"
+        "text": "\"I'm Coming Out\" is a song recorded by American singer Diana Ross. It was written and produced by Chic members Bernard Edwards and Nile Rodgers, and released on August 22, 1980, as the second single from Ross' self-titled tenth album Diana (1980)."
       },
       {
-        "text": "In 2003, American singer Amerie covered \"I'm Coming Out\" for the soundtrack to the film \"Maid in Manhattan\". Her version was released as a single in select European countries and Australia. The final single version to be released was the Loren Dawson remix. The original single version (which is similar to the original) can be found on both CD singles and the original motion picture soundtrack to \"Maid in Manhattan\". Ross' version appears on the film's soundtrack album as well.: Amerie"
+        "text": "\"I'm Coming Out\" is a song recorded by American singer Diana Ross."
+      },
+      {
+        "text": "It was written and produced by Chic members Bernard Edwards and Nile Rodgers, and released on August 22, 1980, as the second single from Ross' self-titled tenth album Diana (1980)."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_26",
     "question": "When is episode 113 of dragon ball super coming out?",
     "gold_docs": [
       {
-        "text": "No context provided: October 29, 2017"
+        "text": "Dragon Ball Super is a Japanese anime television series produced by Toei Animation that began airing on July 5, 2015 on Fuji TV."
       },
       {
-        "text": "No context provided: June 1, 2019"
-      },
-      {
-        "text": "No context provided: October 29, 2017"
-      },
-      {
-        "text": "No context provided: June 1, 2019"
+        "text": "Dragon Ball Super is a Japanese anime television series produced by Toei Animation that began airing on July 5, 2015 on Fuji TV.[1]"
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_27",
     "question": "Who wrote the book of 1 and 2 thessalonians?",
     "gold_docs": [
       {
-        "text": "The Second Epistle to the Thessalonians, commonly referred to as Second Thessalonians or 2 Thessalonians is a book from the New Testament of the Christian Bible. It is traditionally attributed to Paul the Apostle, with Timothy as a co-author. Modern biblical scholarship is divided on whether the epistle was written by Paul; many scholars reject its authenticity based on what they see as differences in style and theology between this and the First Epistle to the Thessalonians.: Paul the Apostle, with Timothy"
+        "text": "Timothy became St Paul's disciple, and later his constant companion and co-worker in preaching."
       },
       {
-        "text": "Many modern scholars agree with Ehrman that 2 Thessalonians was not written by Paul but by an associate or disciple after his death. See, for example, Beverly Roberts Gaventa, Vincent Smiles, Udo Schnelle, Eugene Boring, and Joseph Kelly. Norman Perrin observes, \"The best understanding of 2 Thessalonians ... is to see it as a deliberate imitation of 1 Thessalonians, updating the apostle's thought.\" Perrin bases this claim on his hypothesis that prayer at the time usually treated God the Father as ultimate judge, rather than Jesus.: not written by Paul but by an associate or disciple"
-      },
-      {
-        "text": "The First Epistle to the Thessalonians, commonly referred to as First Thessalonians or 1 Thessalonians, is a Pauline epistle of the New Testament of the Christian Bible. The epistle is attributed to Paul the Apostle, and is addressed to the church in Thessalonica, in modern-day Greece. It is likely the first of Paul's letters, probably written by the end of AD 52 (however, some scholars believe the Epistle to Galatians may have been written at an earlier date: AD 48).: Paul the Apostle"
+        "text": "In his book Forged, New Testament scholar Bart D. Ehrman puts forward some of the most common arguments against the authenticity of 2 Thessalonians."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_28",
     "question": "When is fortnite battle royale being released on android?",
     "gold_docs": [
       {
-        "text": "The Android beta version of \"Fortnite\" was released on August 9, 2018 with a time-exclusivity for selected Samsung mobile devices until August 12, 2018. On August 13, 2018, Epic began sending invites for the Android version to registered users for non-Samsung devices, and by October 11, 2018, the Android client was made available to all without an invite.: August 9, 2018"
+        "text": "Fortnite Battle Royale is a free-to-play battle royale video game developed and published by Epic Games."
       },
       {
-        "text": "The Android beta version of \"Fortnite\" was released on August 9, 2018 with a time-exclusivity for selected Samsung mobile devices until August 12, 2018. On August 13, 2018, Epic began sending invites for the Android version to registered users for non-Samsung devices, and by October 11, 2018, the Android client was made available to all without an invite.: August 13, 2018"
+        "text": "Epic Games, Inc. is an American video game and software developer and publisher based in Cary, North Carolina."
       },
       {
-        "text": "The Android beta version of \"Fortnite\" was released on August 9, 2018 with a time-exclusivity for selected Samsung mobile devices until August 12, 2018. On August 13, 2018, Epic began sending invites for the Android version to registered users for non-Samsung devices, and by October 11, 2018, the Android client was made available to all without an invite.: October 11, 2018"
+        "text": "Fortnite Battle Royale is a free-to-play battle royale video game developed and published by Epic Games. It is a companion game to Fortnite: Save the World, a cooperative survival game with construction elements. It was initially released in early access on September 26, 2017, for Microsoft Windows, macOS, PlayStation 4, and Xbox One, followed by ports for iOS,[b] Android,[b] and Nintendo Switch the following year."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_29",
     "question": "How many medals did australia win in the 2000 olympics?",
     "gold_docs": [
       {
-        "text": "No context provided: 16"
+        "text": "The 2000 Summer Olympics, officially known as the Games of the XXVII Olympiad, were a summer multi-sport event held in Sydney, New South Wales, Australia, from 15 September to 1 October 2000."
       },
       {
-        "text": "No context provided: 25"
-      },
-      {
-        "text": "No context provided: 17"
-      },
-      {
-        "text": "No context provided: 58"
+        "text": "Australia was the host nation for the 2000 Summer Olympics in Sydney."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_30",
     "question": "Who is elected as the vice president of india?",
     "gold_docs": [
       {
-        "text": "There have been 13 vice presidents since the inception of the post in 1950. The first vice president of India, Sarvepalli Radhakrishnan, took oath at Rashtrapati Bhavan on 13 May 1952. He later served as the president. Following the death of Zakir Hussain in 1969, V. V. Giri resigned from the post of vice president to contest the presidential election and got elected. Out of 13 vice presidents, six of them later went on to become the president. Krishna Kant has been the only one to die during his tenure. On 11 August 2017, Venkaiah Naidu was sworn in as the 13th vice president of India.: Venkaiah Naidu, Muppavarapu Venkaiah Naidu"
+        "text": "Bhairon Singh Shekhawat (23 October 1925 \u2013 15 May 2010) was the 11th Vice President of India"
       },
       {
-        "text": "No context provided: Mohammad Hamid Ansari"
+        "text": "He served in that position from August 2002, when he was elected to a five-year term by the electoral college following the death of Krishan Kant, until he resigned on 21 July 2007, after losing the presidential election to Pratibha Patil."
       },
       {
-        "text": "No context provided: Mohammad Hamid Ansari"
+        "text": "Mohammad Hamid Ansari (About this soundpronunciation (help\u00b7info); born 1 April 1937) is an Indian politician and retired Foreign service officer who was the 12th Chairman of Rajya Sabha and 12th Vice President of India from 2007 to 2017."
       },
       {
-        "text": "There have been 13 vice presidents since the inception of the post in 1950. The first vice president of India, Sarvepalli Radhakrishnan, took oath at Rashtrapati Bhavan on 13 May 1952. He later served as the president. Following the death of Zakir Hussain in 1969, V. V. Giri resigned from the post of vice president to contest the presidential election and got elected. Out of 13 vice presidents, six of them later went on to become the president. Krishna Kant has been the only one to die during his tenure. On 11 August 2017, Venkaiah Naidu was sworn in as the 13th vice president of India.: Venkaiah Naidu"
+        "text": "His second term ended in August 2017 since he was not offered another term, he decided not to run for a third term in the 2017 vice-presidential election."
       },
       {
-        "text": "No context provided: Mohammad Hamid Ansari"
+        "text": "In 2012 Vice presidential election, the Congress-led UPA re-appointed Ansari as their candidate for the post of VP."
       },
       {
-        "text": "No context provided: Bhairon Singh Shekhawat"
+        "text": "Venkaiah Naidu is the current Vice President of India. He defeated UPA's candidate Gopalkrishna Gandhi on 5 August 2017 election."
+      },
+      {
+        "text": "He was elected as the Vice-President of India on 10 August 2007 and took office on 11 August 2007. He was reelected on 7 August 2012 and was sworn-in by Pranab Mukherjee, the President of India."
+      },
+      {
+        "text": "Offices held 19 August 2002 \u2013 21 July 2007: Vice-President of India."
+      },
+      {
+        "text": "The Vice President of India (IAST: Bh\u0101rat k\u0113 Upar\u0101\u1e63\u1e6drapati), officially the Vice President of the Republic of India, is the second-highest constitutional office in India after the President."
       }
-    ]
+    ],
+    "num_gold_docs": 9
   },
   {
     "sample_id": "asqa_dev_31",
     "question": "Who was england's prime minister during ww1?",
     "gold_docs": [
       {
-        "text": "On the eve of war, there was serious domestic unrest in the UK (amongst the labour and suffrage movements and especially in Ireland) but much of the population rapidly rallied behind the government. Significant sacrifices were made in the name of defeating the Empire's enemies and many of those who could not fight contributed to philanthropic and humanitarian causes. Fearing food shortages and labour shortfalls, the government passed legislation such as the Defence of the Realm Act 1914, to give it new powers. The war saw a move away from the idea of \"business as usual\" under Prime Minister H. H. Asquith, and towards a state of total war (complete state intervention in public affairs) under the premiership of David Lloyd George; the first time this had been seen in Britain. The war also witnessed the first aerial bombardments of cities in Britain.: Asquith, 1st Earl of Oxford and Asquith, H. H. Asquith, Herbert Henry Asquith"
+        "text": "David Lloyd George, 1st Earl Lloyd-George of Dwyfor, OM PC (17 January 1863 \u2013 26 March 1945) was a Welsh statesman and Liberal politician who served as Prime Minister of the United Kingdom from 1916 to 1922."
       },
       {
-        "text": "On the eve of war, there was serious domestic unrest in the UK (amongst the labour and suffrage movements and especially in Ireland) but much of the population rapidly rallied behind the government. Significant sacrifices were made in the name of defeating the Empire's enemies and many of those who could not fight contributed to philanthropic and humanitarian causes. Fearing food shortages and labour shortfalls, the government passed legislation such as the Defence of the Realm Act 1914, to give it new powers. The war saw a move away from the idea of \"business as usual\" under Prime Minister H. H. Asquith, and towards a state of total war (complete state intervention in public affairs) under the premiership of David Lloyd George; the first time this had been seen in Britain. The war also witnessed the first aerial bombardments of cities in Britain.: 1st Earl Lloyd-George of Dwyfor, Lloyd George, David Lloyd George"
+        "text": "Herbert Henry Asquith, 1st Earl of Oxford and Asquith, KG, PC, KC, FRS (12 September 1852 \u2013 15 February 1928), generally known as H. H. Asquith, was a British statesman and Liberal politician who served as Prime Minister of the United Kingdom from 1908 to 1916."
       },
       {
-        "text": "On the eve of war, there was serious domestic unrest in the UK (amongst the labour and suffrage movements and especially in Ireland) but much of the population rapidly rallied behind the government. Significant sacrifices were made in the name of defeating the Empire's enemies and many of those who could not fight contributed to philanthropic and humanitarian causes. Fearing food shortages and labour shortfalls, the government passed legislation such as the Defence of the Realm Act 1914, to give it new powers. The war saw a move away from the idea of \"business as usual\" under Prime Minister H. H. Asquith, and towards a state of total war (complete state intervention in public affairs) under the premiership of David Lloyd George; the first time this had been seen in Britain. The war also witnessed the first aerial bombardments of cities in Britain.: H. H. Asquith"
+        "text": "In August 1914, Asquith took Great Britain and the British Empire into the First World War."
       },
       {
-        "text": "On the eve of war, there was serious domestic unrest in the UK (amongst the labour and suffrage movements and especially in Ireland) but much of the population rapidly rallied behind the government. Significant sacrifices were made in the name of defeating the Empire's enemies and many of those who could not fight contributed to philanthropic and humanitarian causes. Fearing food shortages and labour shortfalls, the government passed legislation such as the Defence of the Realm Act 1914, to give it new powers. The war saw a move away from the idea of \"business as usual\" under Prime Minister H. H. Asquith, and towards a state of total war (complete state intervention in public affairs) under the premiership of David Lloyd George; the first time this had been seen in Britain. The war also witnessed the first aerial bombardments of cities in Britain.: David Lloyd George"
+        "text": "He was forced to resign in December 1916; Lloyd George succeeded him as prime minister, supported by the Conservatives and some Liberals."
+      },
+      {
+        "text": "World War I or the First World War, often abbreviated as WWI or WW1, was a global war originating in Europe that lasted from 28 July 1914 to 11 November 1918."
+      },
+      {
+        "text": "David Lloyd George, 1st Earl Lloyd-George of Dwyfor, OM PC (17 January 1863 \u2013 26 March 1945) was a Welsh statesman and Liberal Party politician who served as Prime Minister of the United Kingdom from 1916 to 1922."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_32",
     "question": "Who plays snowman in smokey and the bandit?",
     "gold_docs": [
       {
-        "text": "Smokey and the Bandit Part 3 is a 1983 American action comedy film and a sequel to \"Smokey and the Bandit\" (1977) and \"Smokey and the Bandit II\" (1980), starring Jackie Gleason, Jerry Reed, Paul Williams, Pat McCormick, Mike Henry and Colleen Camp. The film also includes a cameo near the film's end by the original Bandit, Burt Reynolds.: Jerry Reed"
+        "text": "Smokey and the Bandit Part 3 is a 1983 American action comedy film and a third and final sequel to Smokey and the Bandit (1977) and Smokey and the Bandit II (1980), starring Jackie Gleason, Jerry Reed, Paul Williams, Pat McCormick, Mike Henry and Colleen Camp."
       },
       {
-        "text": "Smokey and the Bandit II is a 1980 American action comedy film directed by Hal Needham, and stars Burt Reynolds, Sally Field, Jerry Reed, Jackie Gleason and Dom DeLuise. The film is the sequel to the 1977 film \"Smokey and the Bandit\".: Jerry Reed"
+        "text": "Jerry Reed as Cledus \"the Snowman\" Snow/the Bandit"
       },
       {
-        "text": "Smokey and the Bandit Part 3 is a 1983 American action comedy film and a sequel to \"Smokey and the Bandit\" (1977) and \"Smokey and the Bandit II\" (1980), starring Jackie Gleason, Jerry Reed, Paul Williams, Pat McCormick, Mike Henry and Colleen Camp. The film also includes a cameo near the film's end by the original Bandit, Burt Reynolds.: Jerry Reed"
+        "text": "Smokey and the Bandit is a 1977 American road action comedy film starring Burt Reynolds, Sally Field, Jackie Gleason, Jerry Reed, Pat McCormick, Paul Williams and Mike Henry. The directorial debut of stuntman Hal Needham, the film follows Bo \"Bandit\" Darville (Reynolds) and Cledus \"Snowman\" Snow (Reed), two bootleggers attempting to illegally transport 400 cases of Coors beer from Texarkana to Atlanta."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_33",
     "question": "Who beat villanova last year in the ncaa tournament?",
     "gold_docs": [
       {
-        "text": "No context provided: University of Wisconsin\u2013Madison, Wisconsin, the Badgers, Wisconsin Badgers"
+        "text": "They received the conference's automatic bid to the NCAA Tournament as a No.1 seed where they defeated Lafayette in the Second Round before losing in the Third Round to NC State."
       },
       {
-        "text": "As a tournament ritual, the winning team cuts down the nets at the end of regional championship games as well as the national championship game. Starting with the seniors, and moving down by classes, players each cut a single strand off of each net; the head coach cuts the last strand connecting the net to the hoop, claiming the net itself. An exception to the head coach cutting the last strand came in 2013, when Louisville head coach Rick Pitino gave that honor to Kevin Ware, who had suffered a catastrophic leg injury during the tournament. This tradition is credited to Everett Case, the coach of North Carolina State, who stood on his players' shoulders to accomplish the feat after the Wolfpack won the Southern Conference tournament in 1947. CBS, since 1987 and yearly to 2015, in the odd-numbered years since 2017, and TBS, since 2016, the even-numbered years, close out the tournament with \"One Shining Moment\", performed by Luther Vandross.: NC State, the Wolfpack, NC State Wolfpack, North Carolina State University"
+        "text": "The Wildcats finished the 2014\u201315 season 33\u20133, 16\u20132 in Big East play to win the Big East regular season championship."
       },
       {
-        "text": "No context provided: University of Connecticut, the Huskies, UConn, UConn Huskies"
+        "text": "They defeated Marquette, Providence, and Xavier to become champions of the Big East Tournament."
       },
       {
-        "text": "No context provided: Wisconsin"
+        "text": "In the First Round they defeated Mount St. Mary's before being upset by No. 8-seeded Wisconsin in the Second Round"
       },
       {
-        "text": "As a tournament ritual, the winning team cuts down the nets at the end of regional championship games as well as the national championship game. Starting with the seniors, and moving down by classes, players each cut a single strand off of each net; the head coach cuts the last strand connecting the net to the hoop, claiming the net itself. An exception to the head coach cutting the last strand came in 2013, when Louisville head coach Rick Pitino gave that honor to Kevin Ware, who had suffered a catastrophic leg injury during the tournament. This tradition is credited to Everett Case, the coach of North Carolina State, who stood on his players' shoulders to accomplish the feat after the Wolfpack won the Southern Conference tournament in 1947. CBS, since 1987 and yearly to 2015, in the odd-numbered years since 2017, and TBS, since 2016, the even-numbered years, close out the tournament with \"One Shining Moment\", performed by Luther Vandross.: North Carolina State"
+        "text": "The Villanova Wildcats have appeared in the NCAA Tournament 39 times, the eighth highest total in NCAA history."
       },
       {
-        "text": "The 2013\u201314 Villanova Wildcats finished the season with an overall record of 29\u20135, with a record of 16\u20132 in the Big East regular season to capture their Big East regular season title. In the 2014 Big East Tournament, the Wildcats were upset by Seton Hall, 64\u201363 in the quarterfinals. They were invited to the 2014 NCAA Men's Division I Basketball Tournament which they defeated Milwaukee in the second round before getting eliminated by eventual NCAA Tournament Champion Connecticut in the third round.: Connecticut"
+        "text": "The NCAA Division I Men's Basketball Tournament, also known and branded as NCAA March Madness, is a single-elimination tournament played each spring in the United States, currently featuring 68 college basketball teams from the Division I level of the National Collegiate Athletic Association (NCAA), to determine the national championship."
       }
-    ]
+    ],
+    "num_gold_docs": 6
   },
   {
     "sample_id": "asqa_dev_34",
     "question": "Who has scored most goals in international football?",
     "gold_docs": [
       {
-        "text": "Ferenc Pusk\u00e1s of Hungary was the second player and the second European after Nielsen to achieve the feat. His 50th goal came on 24 July 1952, when he scored a brace (two goals) in the semi-final match against Turkey at the 1952 Summer Olympics. Pusk\u00e1s scored 84 goals in his international career. He remained the highest international goalscorer for 47 years following his 84th goal in 1956 against Austria until Ali Daei of Iran broke the record in 2003 after scoring his 85th goal against Lebanon. Daei is the only player to score over 100 goals in international football with 109 goals. He scored his 50th goal in a friendly match against Mexico on 9 January 2000, becoming the first Asian footballer to achieve the feat. His 100th goal came on 17 November 2004, when he scored a hat-trick (in this case four goals) against Laos in the 2006 FIFA World Cup qualification. However, the first player from Asia to score at least 50 goals was Japan's Kunishige Kamamoto. He achieved the feat after scoring against Malaysia in 1972 Merdeka Tournament and he went on to score 80 goals for his country in 84 international appearances. Just two years after Pusk\u00e1s' scored his 50th goal, his teammate S\u00e1ndor Kocsis did the same on 19 September 1954 in a friendly match against Romania. He became the third player and the third European to achieve the feat. He went on to score a total of 75 goals in 65 matches in international football.: Ali Daei"
+        "text": "Sinclair is the world's all-time leader for international goals scored for men or women with 187 goals, and is one of the most-capped active international footballer with 300 caps."
       },
       {
-        "text": "No context provided: Christine Sinclair, Christine Margaret Sinclair"
+        "text": "Ali Daei (Persian: About this sound\u0639\u0644\u06cc \u062f\u0627\u06cc\u06cc (help\u00b7info)\u200e pronounced [\u0294\u00e6li\u02d0 d\u0251\u02d0ji\u02d0]; born 21 March 1969) is an Iranian former professional footballer, football manager and businessman."
+      },
+      {
+        "text": "In total, 67 male footballers to date have managed to score at least 50 goals with their national team at senior level."
+      },
+      {
+        "text": "An Olympic gold medalist, two-time Olympic bronze medalist, CONCACAF champion, and 14-time winner of the Canada Soccer Player of the Year award,[5] Sinclair is the world's all-time leader for international goals scored for men or women with 187 goals, and is one of the most-capped active international footballer with 300 caps.[6]"
       }
-    ]
+    ],
+    "num_gold_docs": 4
   },
   {
     "sample_id": "asqa_dev_35",
     "question": "When was the 13th amendment ratified by the states?",
     "gold_docs": [
       {
-        "text": "The Thirteenth Amendment (Amendment XIII) to the United States Constitution abolished slavery and involuntary servitude, except as punishment for a crime. In Congress, it was passed by the Senate on April 8, 1864, and by the House on January 31, 1865. The amendment was ratified by the required number of states on December 6, 1865. On December 18, 1865, Secretary of State William H. Seward proclaimed its adoption. It was the first of the three Reconstruction Amendments adopted following the American Civil War.: December 6, 1865"
+        "text": "The amendment was passed by Congress on January 31, 1865, and ratified by the required 27 of the then 36 states on December 6, 1865, and proclaimed on December 18."
       },
       {
-        "text": "No context provided: February 1865"
+        "text": "On February 1, 1865, when the proposed amendment was submitted to the states for ratification, there were 36 states in the U.S., including those that had been in rebellion; at least 27 states had to ratify the amendment for it to come into force."
+      },
+      {
+        "text": "By the end of February, 18 states had ratified the amendment."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_36",
     "question": "Who is hosting the next world cup 2022?",
     "gold_docs": [
       {
-        "text": "Qatar is the smallest nation by area ever to have been awarded a FIFA World Cup\u00a0\u2013 the next smallest by area is Switzerland, host of the 1954 FIFA World Cup, which is more than three times as large as Qatar and only needed to host 16 teams instead of the current 32.: Qatar"
+        "text": "It will take place at the Cape Town Stadium in Cape Town, South Africa between 9 and 11 September 2022. I"
       },
       {
-        "text": "No context provided: Capetown,  South Africa"
+        "text": "The 2022 Rugby World Cup Sevens will be the eighth edition of the Rugby World Cup Sevens organised by World Rugby."
+      },
+      {
+        "text": "The 2022 FIFA World Cup (Arabic: 2022 \u0643\u0623\u0633 \u0627\u0644\u0639\u0627\u0644\u0645 \u0644\u0643\u0631\u0629 \u0627\u0644\u0642\u062f\u0645\u200e, Ka\u02bes al-\u02bf\u0101lam li-kurat al-qadam 2022) is scheduled to be the 22nd running of the FIFA World Cup competition, the quadrennial international men's football championship contested by the national teams of the member associations of FIFA."
+      },
+      {
+        "text": "It is scheduled to take place in Qatar from 21 November to 18 December 2022."
+      },
+      {
+        "text": "It will take place at the Cape Town Stadium in Cape Town, South Africa between 9 and 11 September 2022."
       }
-    ]
+    ],
+    "num_gold_docs": 5
   },
   {
     "sample_id": "asqa_dev_37",
     "question": "Who played warden hodges in dad's army?",
     "gold_docs": [
       {
-        "text": "The last ever radio recording of \"Dad's Army\" occurred in 1995, when Jimmy Perry wrote a radio sketch entitled \"The Boy Who Saved England\" for the \"Full Steam A-Hudd\" evening broadcast on Radio 2, transmitted on 3 June 1995 on the occasion of the closure of the BBC's Paris studios in Lower Regent Street. It featured Ian Lavender as Pike, Bill Pertwee as Hodges, Frank Williams as the Vicar and Jimmy Perry as General Haverlock-Seabag.: Bill Pertwee"
+        "text": "It was written by Jimmy Perry and David Croft, and broadcast on the BBC from 1968 to 1977."
       },
       {
-        "text": "No context provided: Martin Savage"
+        "text": "Dad's Army is a BBC sitcom about the British Home Guard during the Second World War."
       },
       {
-        "text": "The last ever radio recording of \"Dad's Army\" occurred in 1995, when Jimmy Perry wrote a radio sketch entitled \"The Boy Who Saved England\" for the \"Full Steam A-Hudd\" evening broadcast on Radio 2, transmitted on 3 June 1995 on the occasion of the closure of the BBC's Paris studios in Lower Regent Street. It featured Ian Lavender as Pike, Bill Pertwee as Hodges, Frank Williams as the Vicar and Jimmy Perry as General Haverlock-Seabag.: William Desmond Anthony Pertwee, Bill Pertwee, William Desmond Anthony Pertwee, MBE"
+        "text": "In 1971, in common with many British sitcoms of that era, Dad's Army was made into a feature film."
       },
       {
-        "text": "No context provided: Martin Savage"
+        "text": "Other major film appearances include V for Vendetta (2006), Rush (2013), and as Warden Hodges in Dad's Army (2016)."
       },
       {
-        "text": "The last ever radio recording of \"Dad's Army\" occurred in 1995, when Jimmy Perry wrote a radio sketch entitled \"The Boy Who Saved England\" for the \"Full Steam A-Hudd\" evening broadcast on Radio 2, transmitted on 3 June 1995 on the occasion of the closure of the BBC's Paris studios in Lower Regent Street. It featured Ian Lavender as Pike, Bill Pertwee as Hodges, Frank Williams as the Vicar and Jimmy Perry as General Haverlock-Seabag.: William Desmond Anthony Pertwee, Bill Pertwee, William Desmond Anthony Pertwee, MBE"
+        "text": "Martin Savage is an English film, stage and television actor."
+      },
+      {
+        "text": "Dad's Army is a 2016 British war comedy film, based on the BBC television sitcom Dad's Army."
+      },
+      {
+        "text": "Dad's Army is a 1971 British war comedy film and the first film adaptation of the BBC television sitcom Dad's Army."
+      },
+      {
+        "text": "William Desmond Anthony Pertwee, MBE (21 July 1926 \u2013 27 May 2013) was an English comedy actor."
       }
-    ]
+    ],
+    "num_gold_docs": 8
   },
   {
     "sample_id": "asqa_dev_38",
     "question": "Who's the highest paid nba player 2017?",
     "gold_docs": [
       {
-        "text": "No context provided: Stephen Curry"
+        "text": "The only player to have won NBA championships with three franchises (the Cleveland Cavaliers, the Miami Heat, and the Lakers) as NBA Finals MVP,[2] James has competed in ten NBA Finals, eight of them consecutively with the Heat and the Cavaliers from 2011\u20132018."
       },
       {
-        "text": "No context provided: LeBron James, Lebron James"
+        "text": "Wardell Stephen \"Steph\" Curry II (/\u02c8st\u025bf\u0259n/ STEF-\u0259n; born March 14, 1988[1]) is an American professional basketball player for the Golden State Warriors of the National Basketball Association (NBA)."
       },
       {
-        "text": "No context provided: Stephen Curry"
+        "text": "The regular season began on October 25, 2016, with the 2016 NBA champion Cleveland Cavaliers hosting a game against the New York Knicks."
       },
       {
-        "text": "No context provided: LeBron James, Lebron James"
+        "text": "The regular season ended on April 12, 2017, and the playoffs began on April 15, 2017 and ended on June 12, 2017, with the Golden State Warriors going 16-1 in the playoffs and beating the Cleveland Cavaliers in five games during their third consecutive matchup in the NBA Finals."
+      },
+      {
+        "text": "The regular season began on October 17, 2017, earlier than previous seasons to reduce the number of \"back-to-back\" games teams were scheduled to play,[1] with the 2017 Eastern Conference champion (and Finals runner\u2013up) Cleveland Cavaliers hosting a game against the Boston Celtics at Quicken Loans Arena in Cleveland, Ohio."
+      },
+      {
+        "text": "The playoffs began on April 14, 2018[3] and ended on June 8 with the Golden State Warriors defeating the Cleveland Cavaliers in the 2018 NBA Finals."
+      },
+      {
+        "text": "He plays the point guard position."
+      },
+      {
+        "text": "The highest-paid NBA players by season has recently eclipsed $40 million."
+      },
+      {
+        "text": "Stephen Curry became the first player to eclipse $40 million per year when he signed a record 5-year contract worth $201 million in 2017, starting with $34,682,550 in the 2017-18 season and ending with the largest earnings in the 2021-22 season with a record payout of $45,780,966."
       }
-    ]
+    ],
+    "num_gold_docs": 9
   },
   {
     "sample_id": "asqa_dev_39",
     "question": "Who conducted a 300 mile march to sacramento california?",
     "gold_docs": [
       {
-        "text": "No context provided: Chavez, C\u00e9sar Estrada Ch\u00e1vez, Cesar Chavez"
+        "text": "Cesar Chavez (born Cesario Estrada Chavez /\u02c8t\u0283\u0251\u02d0v\u025bz/; Spanish: [t\u0283a\u03b2es]; March 31, 1927 \u2013 April 23, 1993) was an American labor leader and civil rights activist."
       },
       {
-        "text": "The Delano grape strike was a labor strike organized by the Agricultural Workers Organizing Committee (AWOC), a predominantly Filipino and AFL-CIO-sponsored labor organization, against table grape growers in Delano, California to fight against the exploitation of farm workers. The strike began on September 8, 1965, and one week later, the predominantly Mexican National Farmworkers Association (NFWA) joined the cause. In August 1966, the AWOC and the NFWA merged to create the United Farm Workers (UFW) Organizing Committee.: Agricultural Workers Organizing Committee"
+        "text": "As the strike began to flag in winter, Chavez decided on a march of 300 miles to the state capitol at Sacramento."
+      },
+      {
+        "text": "This would pass through dozens of farmworker communities and attract attention for their cause.[109]"
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_40",
     "question": "Who does the voice of darth vader in star wars?",
     "gold_docs": [
       {
-        "text": "Anakin has also been voiced by Mat Lucas for the 2003 micro-series \"\", and by Matt Lanter in the CGI animated film \"\", the and for Anakin's small roles in the animated series \"Rebels\" and \"Forces of Destiny\". James Earl Jones reprised the voice role for Vader's appearances in \"Rebels\". Both Lanter and Jones contributed their voices for the second-season finale of \"Rebels\", at times with identical dialogue spoken by both actors blended together in different ways.: James Earl Jones"
+        "text": "Darth Vader is a fictional character in the Star Wars franchise."
       },
       {
-        "text": "Darth Vader features in the 1981 radio drama adaptation of \"Star Wars\", voiced by the actor Brock Peters. Vader makes his first appearance on the planet Ralltiir, where he treats Princess Leia with suspicion. In later extended scenes, he is heard interrogating and torturing Leia on board his Star Destroyer and aboard the Death Star.: Brock Peters"
+        "text": "Burtt is notable for popularizing the Wilhelm scream in-joke and creating many of the iconic sound effects heard in the Star Wars film franchise, including the 'voice' of R2-D2, the lightsaber hum, the sound of the blaster guns, the heavy-breathing sound of Darth Vader and creating the Ewoks\u2019 language, ewokese."
       },
       {
-        "text": "No context provided: Ben Burtt"
+        "text": "Benjamin Burtt Jr. (born July 12, 1948) is an American sound designer, film editor, director, screenwriter, and voice actor."
+      },
+      {
+        "text": "Both Spencer Wilding and Daniel Naprous portrayed Vader in Rogue One (2016), with Jones reprising his role as the character's voice."
+      },
+      {
+        "text": "Spencer Lee Wilding[1] (born 26 July 1972) is a Welsh actor and special creature performer in the UK."
+      },
+      {
+        "text": "He became well known as the voice of Darth Vader in the original Star Wars film trilogy, released between 1977 and 1983."
+      },
+      {
+        "text": "James Earl Jones makes an uncredited cameo appearance, reprising his role from previous films as the voice of Darth Vader."
+      },
+      {
+        "text": "James Earl Jones (born January 17, 1931) is an American actor whose career spans more than seven decades."
+      },
+      {
+        "text": "Brock Peters (born George Fisher; July 2, 1927 \u2013 August 23, 2005) was an American actor and singer, best known for playing the role of Tom Robinson in the 1962 film To Kill a Mockingbird and for his role as the villainous \"Crown\" in the 1959 film version of Porgy and Bess."
       }
-    ]
+    ],
+    "num_gold_docs": 9
   },
   {
     "sample_id": "asqa_dev_41",
     "question": "Who lived to be the oldest person in the world?",
     "gold_docs": [
       {
-        "text": "No context provided: Jeanne Calment"
+        "text": "The oldest person ever whose age has been independently verified is Jeanne Calment (1875\u20131997) of France, who lived to the age of 122 years, 164 days."
       },
       {
-        "text": "The longest human lifespan which is undisputed is that of Sarah Knauss of the United States (1880\u20131999), who lived to age 119 years, 97 days.: Sarah Knauss"
+        "text": "Mathew Beard (July 9, 1870? \u2013 February 16, 1985) was an American supercentenarian claimant, farmer and claimed veteran of the Spanish\u2013American War in 1898."
       },
       {
-        "text": "No context provided: Jeanne Calment, Jeanne Louise Calment"
+        "text": "Beard is verified to be the first person in history to become 114 years old, although the oldest living person at the time of Beard's death at age 114 years, 222 days was believed to be the now debunked Japanese man Shigechiyo Izumi who claimed to be five years older and died over a year later, and the fourth-youngest of only seven verified men who have become at least 114 years old."
       },
       {
-        "text": "German supercentenarians are citizens, residents or emigrants from Germany who have attained or surpassed 110 years of age. , the Gerontology Research Group (GRG) had validated the longevity claims of 59 German supercentenarians, including 49 residents and 10 emigrants. There are currently at least 5 Germans known to be alive over age 110, including 1 emigrant. The oldest German is emigrant Louise Schaaf, born 16 October 1906, aged living in Illinois, United States. Augusta Holtz, an emigrant to the United States, was the oldest German citizen whose age was validated; she lived 115 years and 79 days, from 1871 to 1986.: Augusta Holtz"
+        "text": "Jeanne Louise Calment (French: [\u0292an lwiz kalm\u0251\u0303] (About this soundlisten); 21 February 1875 \u2013 4 August 1997) was a French supercentenarian and the oldest human whose age is well-documented, with a lifespan of 122 years and 164 days."
       },
       {
-        "text": "No context provided: Mathew Beard"
+        "text": "Sarah DeRemer Knauss (n\u00e9e Clark; September 24, 1880 \u2013 December 30, 1999) was an American supercentenarian."
+      },
+      {
+        "text": "Jeanne Louise Calment (French: [\u0292an lwiz kalm\u0251\u0303] (About this soundlisten); 21 February 1875 \u2013 4 August 1997) was a French supercentenarian and the oldest human whose age is well-documented, with a lifespan of 122 years and 164 days.[1]"
+      },
+      {
+        "text": "She is the oldest person ever from the United States and the second-oldest fully documented person ever."
+      },
+      {
+        "text": "A supercentenarian (sometimes hyphenated as super-centenarian) is someone who has reached the age of 110."
       }
-    ]
+    ],
+    "num_gold_docs": 8
   },
   {
     "sample_id": "asqa_dev_42",
     "question": "When does the 12th day of christmas begin?",
     "gold_docs": [
       {
-        "text": "The Oriental Orthodox (other than the Armenians), the Eastern Orthodox, and the Eastern Catholics who follow the same traditions have a twelve-day interval between the two feasts. Christmas and Epiphany are celebrated by these churches on 25 December and 6 January using the Julian calendar, which correspond to 7 January and 19 January using the Gregorian calendar. The Twelve Days, using the Gregorian calendar, end at sunset on 18 January.: 18 January"
+        "text": "The Oriental Orthodox (other than the Armenians), the Eastern Orthodox, and the Eastern Catholics who follow the same traditions have a twelve-day interval between the two feasts. Christmas and Epiphany are celebrated by these churches on 25 December and 6 January using the Julian calendar, which correspond to 7 January and 19 January using the Gregorian calendar. The Twelve Days, using the Gregorian calendar, end at sunset on 18 January."
       },
       {
-        "text": "The traditions of the Twelve Days of Christmas have been nearly forgotten in the United States. Contributing factors include the popularity of the stories of Charles Dickens in nineteenth-century America, with their emphasis on generous giving; introduction of secular traditions in the 19th and 20th centuries, e. g., the American Santa Claus; and increase in the popularity of secular New Year's Eve parties. Presently, the commercial practice treats the Solemnity of Christmas, 25 December, the first day of Christmas, as the last day of the \"Christmas\" marketing season, as the numerous \"after-Christmas sales\" that commence on 26 December demonstrate. The commercial calendar has encouraged an erroneous assumption that the Twelve Days \"end\" on Christmas Day and must therefore begin on 14 December.: Christmas Day, 25 December"
+        "text": "The traditions of the Twelve Days of Christmas have been nearly forgotten in the United States. Contributing factors include the popularity of the stories of Charles Dickens in nineteenth-century America, with their emphasis on generous giving; introduction of secular traditions in the 19th and 20th centuries, e. g., the American Santa Claus; and increase in the popularity of secular New Year's Eve parties. Presently, the commercial practice treats the Solemnity of Christmas, 25 December, the first day of Christmas, as the last day of the \"Christmas\" marketing season, as the numerous \"after-Christmas sales\" that commence on 26 December demonstrate. The commercial calendar has encouraged an erroneous assumption that the Twelve Days \"end\" on Christmas Day and must therefore begin on 14 December."
       },
       {
-        "text": "The Twelve Days of Christmas, also known as Twelvetide, is a festive Christian season celebrating the Nativity of Jesus. In most Western ecclesiastical traditions, \"Christmas Day\" is considered the \"First Day of Christmas\" and the Twelve Days are 25 December through 5 January, inclusive. For many Christian denominations\u2014for example, the Anglican Communion and Lutheran Church\u2014the Twelve Days are identical to Christmastide, but for others, e.g., the Roman Catholic Church, Christmastide lasts longer than the Twelve Days of Christmas.: 5 January"
-      },
-      {
-        "text": "No context provided: Christmas Day, December 25"
-      },
-      {
-        "text": "No context provided: January 5"
+        "text": "The Twelve Days of Christmas, also known as Twelvetide, is a festive Christian season celebrating the Nativity of Jesus. In most Western ecclesiastical traditions, \"Christmas Day\" is considered the \"First Day of Christmas\" and the Twelve Days are 25 December through 5 January, inclusive. For many Christian denominations\u2014for example, the Anglican Communion and Lutheran Church\u2014the Twelve Days are identical to Christmastide, but for others, e.g., the Roman Catholic Church, Christmastide lasts longer than the Twelve Days of Christmas."
       }
-    ]
+    ],
+    "num_gold_docs": 3
   },
   {
     "sample_id": "asqa_dev_43",
     "question": "When did alabama became a right to work state?",
     "gold_docs": [
       {
-        "text": "No context provided: 1953"
+        "text": "In the context of labor law in the United States, the term \"right-to-work laws\" refers to state laws that prohibit union security agreements between employers and labor unions."
       },
       {
-        "text": "No context provided: 2016"
+        "text": "Alabama (/\u02cc\u00e6l\u0259\u02c8b\u00e6m\u0259/) is a state in the Southeastern region of the United States, bordered by Tennessee to the north; Georgia to the east; Florida and the Gulf of Mexico to the south; and Mississippi to the west."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_44",
     "question": "Who sings i'll be seeing you in the notebook?",
     "gold_docs": [
       {
-        "text": "No context provided: Jimmy Durante."
+        "text": "The Notebook is a 1996 romantic novel by American novelist Nicholas Sparks. The novel was later adapted into a popular film of the same name, in 2004."
       },
       {
-        "text": "No context provided: Billie Holiday"
+        "text": "Durante also recorded a cover of the well-known song \"I'll Be Seeing You\", which became a trademark song on his 1960s TV show and was featured in the 2004 film The Notebook."
       },
       {
-        "text": "No context provided: Jimmy Durante"
+        "text": "James Francis Durante (/d\u0259\u02c8r\u00e6nti/ d\u0259-RAN-tee, Italian: [du\u02c8rante]; February 10, 1893 \u2013 January 29, 1980) was an American actor, comedian, singer, vaudevillian, and pianist."
       },
       {
-        "text": "No context provided: Billie Holiday"
+        "text": "The Notebook is a 2004 American romantic drama film directed by Nick Cassavetes, written by Jeremy Leven and Jan Sardi, based on the 1996 novel of the same name by Nicholas Sparks."
       }
-    ]
+    ],
+    "num_gold_docs": 4
   },
   {
     "sample_id": "asqa_dev_45",
     "question": "Who wrote the book of the new testament?",
     "gold_docs": [
       {
-        "text": "No context provided: Jewish disciples of Christ, Jewish Christians"
+        "text": "The books of the New Testament were all or nearly all written by Jewish Christians\u2014that is, Jewish disciples of Christ, who lived in the Roman Empire, and under Roman occupation. Luke, who wrote the Gospel of Luke and the Book of Acts, is frequently thought of as an exception; scholars are divided as to whether Luke was a Gentile or a Hellenistic Jew. A few scholars identify the author of the Gospel of Mark as probably a Gentile, and similarly for the Gospel of Matthew, though most assert Jewish-Christian authorship."
       },
       {
-        "text": "The books of the New Testament were all or nearly all written by Jewish Christians\u2014that is, Jewish disciples of Christ, who lived in the Roman Empire, and under Roman occupation. Luke, who wrote the Gospel of Luke and the Book of Acts, is frequently thought of as an exception; scholars are divided as to whether Luke was a Gentile or a Hellenistic Jew. A few scholars identify the author of the Gospel of Mark as probably a Gentile, and similarly for the Gospel of Matthew, though most assert Jewish-Christian authorship.: Luke"
+        "text": "The Pauline epistles are the thirteen books in the New Testament traditionally attributed to Paul of Tarsus. The anonymous Epistle to the Hebrews is, despite unlikely Pauline authorship, often functionally grouped with these thirteen to form a corpus of fourteen \"Pauline\" epistles."
       },
       {
-        "text": "No context provided: Matthew, Mark, Luke, John"
+        "text": "The author of the Epistle of James identifies himself in the opening verse as \"James, a servant of God and of the Lord Jesus Christ\". From the middle of the 3rd century, patristic authors cited the \"Epistle\" as written by James the Just. Ancient and modern scholars have always been divided on the issue of authorship. Many consider the epistle to be written in the late 1st or early 2nd centuries."
       },
       {
-        "text": "The Pauline epistles are the thirteen books in the New Testament traditionally attributed to Paul of Tarsus. The anonymous Epistle to the Hebrews is, despite unlikely Pauline authorship, often functionally grouped with these thirteen to form a corpus of fourteen \"Pauline\" epistles.: Paul of Tarsus"
-      },
-      {
-        "text": "The author of the Epistle of James identifies himself in the opening verse as \"James, a servant of God and of the Lord Jesus Christ\". From the middle of the 3rd century, patristic authors cited the \"Epistle\" as written by James the Just. Ancient and modern scholars have always been divided on the issue of authorship. Many consider the epistle to be written in the late 1st or early 2nd centuries.: James, a servant of God"
-      },
-      {
-        "text": "The author of the First Epistle of Peter identifies himself in the opening verse as \"Peter, an apostle of Jesus Christ\", and the view that the epistle was written by St. Peter is attested to by a number of Church Fathers: Irenaeus (140\u2013203), Tertullian (150\u2013222), Clement of Alexandria (155\u2013215) and Origen of Alexandria (185\u2013253). Unlike The Second Epistle of Peter, the authorship of which was debated in antiquity, there was little debate about Peter's authorship of this first epistle until the 18th century. Although 2 Peter internally purports to be a work of the apostle, many biblical scholars have concluded that Peter is not the author. For an early date and (usually) for a defense of the Apostle Peter's authorship see Kruger, Zahn, Spitta, Bigg, and Green.: Peter, an apostle of Jesus Christ"
+        "text": "The author of the First Epistle of Peter identifies himself in the opening verse as \"Peter, an apostle of Jesus Christ\", and the view that the epistle was written by St. Peter is attested to by a number of Church Fathers: Irenaeus (140\u2013203), Tertullian (150\u2013222), Clement of Alexandria (155\u2013215) and Origen of Alexandria (185\u2013253). Unlike The Second Epistle of Peter, the authorship of which was debated in antiquity, there was little debate about Peter's authorship of this first epistle until the 18th century. Although 2 Peter internally purports to be a work of the apostle, many biblical scholars have concluded that Peter is not the author. For an early date and (usually) for a defense of the Apostle Peter's authorship see Kruger, Zahn, Spitta, Bigg, and Green."
       }
-    ]
+    ],
+    "num_gold_docs": 4
   },
   {
     "sample_id": "asqa_dev_46",
     "question": "The repetition of phrases or sentences with similar structures or meanings is called?",
     "gold_docs": [
       {
-        "text": "In rhetoric, Parallel Syntax (also known as parallel construction and parallelism) is a rhetorical device that consists of repetition among adjacent sentences or clauses. The repeated sentences or clauses provides emphasis to a center theme or idea the author is trying to convey.: parallel construction, parallelism, Parallel syntax"
+        "text": "In rhetoric, Parallel Syntax (also known as parallel construction and parallelism) is a rhetorical device that consists of repetition among adjacent sentences or clauses. The repeated sentences or clauses provides emphasis to a center theme or idea the author is trying to convey."
       },
       {
-        "text": "Schesis onomaton (\"state of nouns\", from Ancient Greek [skh\u00e9sis, \"state, condition, attitude\"] and [onom\u00e1t\u014dn, \"of nouns\"]), often misspelled \"scesis onomaton\", was originally a rhetorical technique consisting of a sentence constructed only of nouns and adjectives. It later came to mean such a series of nouns and adjectives or any series of words that were synonymous expressions. In the second sense it is a rhetorical technique used to emphasize an idea by repeating it rapidly using slightly different words that have the same or a very similar meaning.: Schesis onomaton"
+        "text": "Schesis onomaton (\"state of nouns\", from Ancient Greek [skh\u00e9sis, \"state, condition, attitude\"] and [onom\u00e1t\u014dn, \"of nouns\"]), often misspelled \"scesis onomaton\", was originally a rhetorical technique consisting of a sentence constructed only of nouns and adjectives. It later came to mean such a series of nouns and adjectives or any series of words that were synonymous expressions. In the second sense it is a rhetorical technique used to emphasize an idea by repeating it rapidly using slightly different words that have the same or a very similar meaning."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_47",
     "question": "When was the last time the cubs won the world series before 2016?",
     "gold_docs": [
       {
-        "text": "Chicago halted St. Louis' run to the playoffs by taking four of five games from the Cardinals at Wrigley Field in early September, after which they won their first division title in 14 years. They then went on to defeat the Atlanta Braves in a dramatic five-game Division Series, the franchise's first postseason series win since beating the Detroit Tigers in the 1908 World Series.: 1908 World Series"
+        "text": "The Chicago Cubs are an American professional baseball team based in Chicago."
       },
       {
-        "text": "No context provided: October 14, 1908, October 14 1908"
+        "text": "The 1908 World Series matched the defending champion Chicago Cubs against the Detroit Tigers in a rematch of the 1907 Series."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   },
   {
     "sample_id": "asqa_dev_48",
     "question": "Who plays the superintendent in doctor blake mysteries?",
     "gold_docs": [
       {
-        "text": "No context provided: Joel Tobeck"
+        "text": "The Doctor Blake Mysteries (also The Blake Mysteries) is an Australian television series that premiered on ABC TV on 1 February 2013 at 8:30 pm."
       },
       {
-        "text": "No context provided: Craig Hall"
+        "text": "Joel Tobeck (born 2 June 1971 in Auckland, New Zealand) is an actor known for his roles in the television series Tangle, The Doctor Blake Mysteries, Xena Warrior Princess, Hercules: The Legendary Journeys, and Young Hercules and Sons of Anarchy."
       },
       {
-        "text": "No context provided: Rodger Corser"
+        "text": "Craig Hall (born 10 May 1974) is a New Zealand actor."
+      },
+      {
+        "text": "Rodger Corser (born 28 February 1973) is an Australian actor."
+      },
+      {
+        "text": "Joel Tobeck as Chief Superintendent (later Chief Inspector) Matthew Lawson (Series 1\u20134.1, 5)"
+      },
+      {
+        "text": "Craig Hall as Chief Supt William Munro (Series 3, 5)"
+      },
+      {
+        "text": "Rodger Corser as Chief Supt Frank Carlyle (Series 4)"
       }
-    ]
+    ],
+    "num_gold_docs": 7
   },
   {
     "sample_id": "asqa_dev_49",
     "question": "Who said it is a tale told by an idiot full of sound and fury?",
     "gold_docs": [
       {
-        "text": "Macbeth (; full title The Tragedy of Macbeth) is a tragedy by William Shakespeare; it is thought to have been first performed in 1606. It dramatises the damaging physical and psychological effects of political ambition on those who seek power for its own sake. Of all the plays that Shakespeare wrote during the reign of James I, who was patron of Shakespeare's acting company, \"Macbeth\" most clearly reflects the playwright's relationship with his sovereign. It was first published in the Folio of 1623, possibly from a prompt book, and is Shakespeare's shortest tragedy.: Macbeth"
+        "text": "\"Tomorrow and tomorrow and tomorrow\" is the beginning of the second sentence of one of the most famous soliloquies in William Shakespeare's tragedy Macbeth."
       },
       {
-        "text": "Macbeth (; full title The Tragedy of Macbeth) is a tragedy by William Shakespeare; it is thought to have been first performed in 1606. It dramatises the damaging physical and psychological effects of political ambition on those who seek power for its own sake. Of all the plays that Shakespeare wrote during the reign of James I, who was patron of Shakespeare's acting company, \"Macbeth\" most clearly reflects the playwright's relationship with his sovereign. It was first published in the Folio of 1623, possibly from a prompt book, and is Shakespeare's shortest tragedy.: Macbeth"
-      },
-      {
-        "text": "Macbeth (; full title The Tragedy of Macbeth) is a tragedy by William Shakespeare; it is thought to have been first performed in 1606. It dramatises the damaging physical and psychological effects of political ambition on those who seek power for its own sake. Of all the plays that Shakespeare wrote during the reign of James I, who was patron of Shakespeare's acting company, \"Macbeth\" most clearly reflects the playwright's relationship with his sovereign. It was first published in the Folio of 1623, possibly from a prompt book, and is Shakespeare's shortest tragedy.: Macbeth"
-      },
-      {
-        "text": "Macbeth (; full title The Tragedy of Macbeth) is a tragedy by William Shakespeare; it is thought to have been first performed in 1606. It dramatises the damaging physical and psychological effects of political ambition on those who seek power for its own sake. Of all the plays that Shakespeare wrote during the reign of James I, who was patron of Shakespeare's acting company, \"Macbeth\" most clearly reflects the playwright's relationship with his sovereign. It was first published in the Folio of 1623, possibly from a prompt book, and is Shakespeare's shortest tragedy.: Macbeth"
+        "text": "Lord Macbeth, the Thane of Glamis and quickly the Thane of Cawdor, is the title character and main protagonist in William Shakespeare's Macbeth (c. 1603\u20131607)."
       }
-    ]
+    ],
+    "num_gold_docs": 2
   }
 ]
