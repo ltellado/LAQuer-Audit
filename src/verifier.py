@@ -24,7 +24,7 @@ to evaluate whether candidate attribution spans entail an output claim:
      verification decision.
 
 4. Device and Runtime Agnosticism:
-   - Automatically utilizes `LAQuerAudit.resolve_device()` to select the
+   - Automatically utilizes `LAQuerBootstrap.resolve_device()` to select the
      best available hardware acceleration backend (CUDA on Colab, Apple
      Silicon MPS on macOS, or CPU fallback).
 """
@@ -32,7 +32,7 @@ to evaluate whether candidate attribution spans entail an output claim:
 import torch
 import torch.nn.functional as F
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 
 
 class LAQuerVerifier:
@@ -53,10 +53,10 @@ class LAQuerVerifier:
             model_name (str, optional): Hugging Face model identifier.
                 Defaults to cross-encoder/nli-deberta-v3-base.
             device (torch.device, optional): PyTorch compute device.
-                Resolved via LAQuerAudit if None.
+                Resolved via LAQuerBootstrap if None.
         """
         self.model_name = model_name or self.DEFAULT_MODEL
-        self.device = device or LAQuerAudit.resolve_device()
+        self.device = device or LAQuerBootstrap.resolve_device()
 
         self.tokenizer = AutoTokenizer.from_pretrained(self.model_name)
         self.model = AutoModelForSequenceClassification.from_pretrained(
@@ -188,11 +188,11 @@ class LAQuerVerifier:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerVerifier ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
     # 2. Initialize verifier
-    device = LAQuerAudit.resolve_device()
+    device = LAQuerBootstrap.resolve_device()
     print("Initializing LAQuerVerifier on device: " + str(device) + "...")
     verifier = LAQuerVerifier(device=device)
 

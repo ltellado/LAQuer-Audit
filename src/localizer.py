@@ -29,7 +29,7 @@ framework (Hirsch et al., ACL 2025) for clause-level attribution:
      of at least one candidate source passage.
 
 4. Standalone Test Execution:
-   - When run as `__main__`, bootstraps environment via `LAQuerAudit`,
+   - When run as `__main__`, bootstraps environment via `LAQuerBootstrap`,
      evaluates a representative sample query, and verifies invariants.
 """
 
@@ -37,7 +37,7 @@ import os
 import runpy
 import sys
 from openai import OpenAI
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 
 class LAQuerLocalizer:
     """
@@ -53,14 +53,14 @@ class LAQuerLocalizer:
 
         Params:
             laquer_repo_path (str, optional): Path to the cloned LAQuer
-                repo. Resolved via LAQuerAudit if None.
+                repo. Resolved via LAQuerBootstrap if None.
             api_key (str, optional): OpenAI API key; defaults to env.
 
         Raises:
             FileNotFoundError: If the prompt template file is missing.
             ValueError: If no OpenAI API key is supplied or found.
         """
-        root = LAQuerAudit.get_repo_root()
+        root = LAQuerBootstrap.get_repo_root()
         target_repo = laquer_repo_path or os.path.join(root, "LAQuer")
         prompts_file = os.path.join(
             target_repo, "src/laquer_methods/llm_method_prompts.py"
@@ -77,7 +77,7 @@ class LAQuerLocalizer:
         self.ins_prompt = prompts["ins_prompt"]
         self.lfqa_few_shot = prompts["lfqa_few_shot"]
 
-        resolved_key = api_key or LAQuerAudit.get_openai_api_key()
+        resolved_key = api_key or LAQuerBootstrap.get_openai_api_key()
         if not resolved_key:
             raise ValueError(
                 "OPENAI_API_KEY not found in arguments, environment, "
@@ -211,11 +211,11 @@ class LAQuerLocalizer:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerLocalizer ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
     # 2. Check API key
-    if not LAQuerAudit.get_openai_api_key():
+    if not LAQuerBootstrap.get_openai_api_key():
         print("ERROR: Set OPENAI_API_KEY before running unit test.")
         sys.exit(1)
 

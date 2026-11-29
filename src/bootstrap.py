@@ -1,7 +1,7 @@
 """
 Environment Bootstrapping and Utility Module.
 
-Provides the `LAQuerAudit` class with static methods to:
+Provides the `LAQuerBootstrap` class with static methods to:
 1. Detect runtime environment (local VS Code / terminal vs. Google Colab).
 2. Resolve repository root paths dynamically across platforms.
 3. Automatically clone and pin the baseline LAQuer repository if missing.
@@ -16,7 +16,7 @@ import sys
 import torch
 
 
-class LAQuerAudit:
+class LAQuerBootstrap:
     """
     Utility class for environment bootstrapping, path resolution,
     credential discovery, and compute device management.
@@ -43,9 +43,9 @@ class LAQuerAudit:
         Output:
             str: Absolute path to the repository root.
         """
-        if LAQuerAudit.is_colab():
-            if os.path.exists(LAQuerAudit.COLAB_REPO_DIR):
-                return LAQuerAudit.COLAB_REPO_DIR
+        if LAQuerBootstrap.is_colab():
+            if os.path.exists(LAQuerBootstrap.COLAB_REPO_DIR):
+                return LAQuerBootstrap.COLAB_REPO_DIR
             return "/content"
 
         return os.path.abspath(
@@ -67,7 +67,7 @@ class LAQuerAudit:
         if key and key.strip():
             return key.strip()
 
-        if LAQuerAudit.is_colab():
+        if LAQuerBootstrap.is_colab():
             try:
                 from google.colab import userdata # type: ignore
 
@@ -110,13 +110,13 @@ class LAQuerAudit:
             FileNotFoundError: If the pinned LAQuer directory is missing
                 in a local environment where setup.sh was not yet run.
         """
-        if LAQuerAudit.is_colab():
-            repo_dir = LAQuerAudit.COLAB_REPO_DIR
+        if LAQuerBootstrap.is_colab():
+            repo_dir = LAQuerBootstrap.COLAB_REPO_DIR
 
             if not os.path.exists(repo_dir):
                 print(
                     "Bootstrapping: Cloning "
-                    + LAQuerAudit.GITHUB_REPO_URL
+                    + LAQuerBootstrap.GITHUB_REPO_URL
                     + " into "
                     + repo_dir
                     + "..."
@@ -125,7 +125,7 @@ class LAQuerAudit:
                     [
                         "git",
                         "clone",
-                        LAQuerAudit.GITHUB_REPO_URL,
+                        LAQuerBootstrap.GITHUB_REPO_URL,
                         repo_dir,
                     ],
                     check=True,
@@ -144,10 +144,10 @@ class LAQuerAudit:
                     sys.path.insert(0, p)
             os.chdir(repo_dir)
 
-            LAQuerAudit.get_openai_api_key()
+            LAQuerBootstrap.get_openai_api_key()
             return repo_dir
 
-        repo_dir = LAQuerAudit.get_repo_root()
+        repo_dir = LAQuerBootstrap.get_repo_root()
         laquer_dir = os.path.join(repo_dir, "LAQuer")
 
         if not os.path.exists(laquer_dir):
@@ -183,19 +183,19 @@ class LAQuerAudit:
 
 
 if __name__ == "__main__":
-    print("=== [Unit Test] LAQuerAudit ===")
+    print("=== [Unit Test] LAQuerBootstrap ===")
 
-    is_cloud = LAQuerAudit.is_colab()
+    is_cloud = LAQuerBootstrap.is_colab()
     print("Is Google Colab:  " + str(is_cloud))
 
-    root = LAQuerAudit.bootstrap_environment()
+    root = LAQuerBootstrap.bootstrap_environment()
     print("Repository Root:  " + root)
 
-    device = LAQuerAudit.resolve_device()
+    device = LAQuerBootstrap.resolve_device()
     print("PyTorch Device:   " + str(device))
 
-    has_key = bool(LAQuerAudit.get_openai_api_key())
+    has_key = bool(LAQuerBootstrap.get_openai_api_key())
     print("API Key Detected: " + str(has_key))
 
     assert os.path.exists(root), "Repository root must exist."
-    print("\n✓ Unit test passed for LAQuerAudit!\n")
+    print("\n✓ Unit test passed for LAQuerBootstrap!\n")

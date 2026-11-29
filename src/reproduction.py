@@ -12,7 +12,7 @@ import json
 import logging
 import argparse
 
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 from dataset import LAQuerDataset
 from generator import LAQuerGenerator
 from decomposer import LAQuerDecomposer
@@ -62,9 +62,8 @@ class LAQuerReproduction:
         self.summary_path = os.path.join(output_dir, summary_file)
         self.force_restart = force_restart
 
-        LAQuerAudit.bootstrap_environment()
-        audit_env = LAQuerAudit()
-        self.device = audit_env.resolve_device()
+        LAQuerBootstrap.bootstrap_environment()
+        self.device = LAQuerBootstrap().resolve_device()
 
         self.dataset_handler = LAQuerDataset()
         self.pipeline = LAQuerPipeline(

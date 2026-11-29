@@ -24,8 +24,8 @@ mkdir -p results data
 # 4. Materialize and verify all benchmark datasets
 echo "=== Materializing and verifying benchmark datasets (LFQA & ASQA) ==="
 python3 -c "
-from src.bootstrap import LAQuerAudit
-LAQuerAudit.bootstrap_environment()
+from src.bootstrap import LAQuerBootstrap
+LAQuerBootstrap.bootstrap_environment()
 from src.dataset import LAQuerDataset
 summary = LAQuerDataset().prepare_all()
 print('Dataset preparation complete:')

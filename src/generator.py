@@ -16,7 +16,7 @@ LAQuer framework, supporting both grounded and parametric generation:
 import os
 import sys
 from openai import OpenAI
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 
 
 class LAQuerGenerator:
@@ -51,7 +51,7 @@ class LAQuerGenerator:
             ValueError: If no OpenAI API key is supplied or resolved.
         """
         self.model = model
-        resolved_key = api_key or LAQuerAudit.get_openai_api_key()
+        resolved_key = api_key or LAQuerBootstrap.get_openai_api_key()
         if not resolved_key:
             raise ValueError(
                 "OPENAI_API_KEY not found in environment or Colab Secrets."
@@ -118,10 +118,10 @@ class LAQuerGenerator:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerGenerator (Unified) ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
-    if not LAQuerAudit.get_openai_api_key():
+    if not LAQuerBootstrap.get_openai_api_key():
         print("ERROR: Set OPENAI_API_KEY before running unit test.")
         sys.exit(1)
 

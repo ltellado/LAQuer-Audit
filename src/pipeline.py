@@ -23,7 +23,7 @@ both experimental settings of the project:
 
 import os
 import sys
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 from generator import LAQuerGenerator
 from decomposer import LAQuerDecomposer
 from localizer import LAQuerLocalizer
@@ -56,7 +56,7 @@ class LAQuerPipeline:
             verifier (LAQuerVerifier, optional): DeBERTa-v3 NLI verifier.
             api_key (str, optional): OpenAI API key; defaults to env.
         """
-        resolved_key = api_key or LAQuerAudit.get_openai_api_key()
+        resolved_key = api_key or LAQuerBootstrap.get_openai_api_key()
 
         self.generator = generator or LAQuerGenerator(api_key=resolved_key)
         self.decomposer = decomposer or LAQuerDecomposer(
@@ -250,10 +250,10 @@ class LAQuerPipeline:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerPipeline ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
-    if not LAQuerAudit.get_openai_api_key():
+    if not LAQuerBootstrap.get_openai_api_key():
         print("ERROR: Set OPENAI_API_KEY before running unit test.")
         sys.exit(1)
 

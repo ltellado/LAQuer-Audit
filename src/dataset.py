@@ -20,7 +20,7 @@ import json
 import os
 import sys
 import urllib.request
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 
 
 class LAQuerDataset:
@@ -47,7 +47,7 @@ class LAQuerDataset:
             data_dir (str, optional): Target data directory path. If None,
                 resolves to 'data' under the project root.
         """
-        self.root_dir = LAQuerAudit.get_repo_root()
+        self.root_dir = LAQuerBootstrap.get_repo_root()
         self.data_dir = data_dir or os.path.join(self.root_dir, "data")
         self.upstream_lfqa_path = os.path.join(
             self.root_dir, "LAQuer", "data", "LFQA", "test.json"
@@ -299,8 +299,8 @@ class LAQuerDataset:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerDataset ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
     # 2. Initialize instance
     dataset = LAQuerDataset()

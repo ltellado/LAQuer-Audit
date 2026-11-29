@@ -31,7 +31,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
-from bootstrap import LAQuerAudit
+from bootstrap import LAQuerBootstrap
 from dataset import LAQuerDataset
 
 
@@ -58,13 +58,13 @@ class LAQuerRetriever:
             prepend_title (bool): Whether to prepend '[Title: ...]' to
                 Wikipedia passages. Defaults to False.
             data_dir (str, optional): Target data directory path. If None,
-                auto-discovered via LAQuerAudit.
+                auto-discovered via LAQuerBootstrap.
             cache_dir (str, optional): Target cache directory path. If None,
                 auto-discovered as 'cache' under repo root.
         """
         self.top_k = top_k
         self.prepend_title = prepend_title
-        self.root_dir = LAQuerAudit.get_repo_root()
+        self.root_dir = LAQuerBootstrap.get_repo_root()
         self.data_dir = data_dir or os.path.join(self.root_dir, "data")
         self.cache_dir = cache_dir or os.path.join(self.root_dir, "cache")
         self.dataset_manager = LAQuerDataset(data_dir=self.data_dir)
@@ -260,8 +260,8 @@ class LAQuerRetriever:
 if __name__ == "__main__":
     print("=== [Unit Test] LAQuerRetriever ===")
 
-    # 1. Bootstrap environment via LAQuerAudit
-    LAQuerAudit.bootstrap_environment()
+    # 1. Bootstrap environment via LAQuerBootstrap
+    LAQuerBootstrap.bootstrap_environment()
 
     retriever = LAQuerRetriever(top_k=2, prepend_title=False)
 
