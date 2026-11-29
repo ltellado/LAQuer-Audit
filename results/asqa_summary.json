@@ -1,0 +1,26 @@
+{
+  "total_instances": 50,
+  "total_claims": 175,
+  "runtime_seconds": 0.0,
+  "micro_metrics": {
+    "attribution_rate": 0.3543,
+    "verbatim_rate": 0.68,
+    "avg_compression": 60.5415
+  },
+  "macro_metrics": {
+    "mean_instance_attribution": 37.5802
+  },
+  "error_taxonomy": {
+    "counts": {
+      "attributed": 62,
+      "retrieval_miss": 38,
+      "temporal_drift": 27,
+      "parametric_hallucination": 48
+    },
+    "proportions_of_unsupported": {
+      "retrieval_miss": 0.3363,
+      "temporal_drift": 0.2389,
+      "parametric_hallucination": 0.4248
+    }
+  }
+}

@@ -25,6 +25,7 @@ parameter:
      passages (providing an oracle ground-truth baseline).
 """
 
+import html
 import json
 import os
 import re
@@ -206,6 +207,7 @@ class LAQuerRetriever:
             title = item.get("title", "")
             snippet = item.get("snippet", "")
             clean_snippet = re.sub(r"<[^>]+>", "", snippet).strip()
+            clean_snippet = html.unescape(clean_snippet)
 
             if clean_snippet:
                 if self.prepend_title and title:

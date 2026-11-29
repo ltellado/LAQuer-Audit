@@ -49,18 +49,32 @@ class LAQuerReproduction:
             force_restart (bool): If True, ignores existing checkpoints.
                 Defaults to False.
         """
-        logging.basicConfig(
-            level=logging.INFO,
-            format="%(asctime)s [%(levelname)s] %(message)s",
-            handlers=[logging.StreamHandler(sys.stdout)],
-        )
         self.logger = logging.getLogger(self.__class__.__name__)
+        self.logger.setLevel(logging.INFO)
+
+        # Ensure handler is attached even in Jupyter/Colab environments
+        if not self.logger.handlers:
+            handler = logging.StreamHandler(sys.stdout)
+            formatter = logging.Formatter(
+                "%(asctime)s [%(levelname)s] %(message)s"
+            )
+            handler.setFormatter(formatter)
+            self.logger.addHandler(handler)
+
+        # Prevent duplicate log messages if root logger is ever configured
+        self.logger.propagate = False
 
         self.queries = queries
-        self.output_dir = output_dir
-        self.checkpoint_path = os.path.join(output_dir, checkpoint_file)
-        self.summary_path = os.path.join(output_dir, summary_file)
         self.force_restart = force_restart
+
+        repo_root = LAQuerBootstrap.get_repo_root()
+        if not os.path.isabs(output_dir):
+            self.output_dir = os.path.join(repo_root, output_dir)
+        else:
+            self.output_dir = output_dir
+
+        self.checkpoint_path = os.path.join(self.output_dir, checkpoint_file)
+        self.summary_path = os.path.join(self.output_dir, summary_file)
 
         LAQuerBootstrap.bootstrap_environment()
         self.device = LAQuerBootstrap().resolve_device()
