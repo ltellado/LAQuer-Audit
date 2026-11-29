@@ -1,0 +1,14 @@
+{
+  "total_instances": 45,
+  "total_claims": 450,
+  "runtime_seconds": 1775.39,
+  "micro_metrics": {
+    "entailment_accuracy": 0.68,
+    "verbatim_rate": 0.7867,
+    "avg_compression": 97.145
+  },
+  "macro_metrics": {
+    "mean_instance_entailment": 68.0,
+    "mean_instance_verbatim": 78.6667
+  }
+}

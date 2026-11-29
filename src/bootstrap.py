@@ -22,9 +22,6 @@ class LAQuerBootstrap:
     credential discovery, and compute device management.
     """
 
-    GITHUB_REPO_URL = "https://github.com/ltellado/LAQuer-Audit.git"
-    COLAB_REPO_DIR = "/content/LAQuer-Audit"
-
     @staticmethod
     def is_colab():
         """
@@ -43,11 +40,6 @@ class LAQuerBootstrap:
         Output:
             str: Absolute path to the repository root.
         """
-        if LAQuerBootstrap.is_colab():
-            if os.path.exists(LAQuerBootstrap.COLAB_REPO_DIR):
-                return LAQuerBootstrap.COLAB_REPO_DIR
-            return "/content"
-
         return os.path.abspath(
             os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
         )
@@ -91,76 +83,50 @@ class LAQuerBootstrap:
     @staticmethod
     def bootstrap_environment():
         """
-        Ensure all directories, baseline submodules, and paths are ready.
+        Ensure runtime directories, baseline submodules, and paths are ready.
 
-        In Colab:
-            - Clones the LAQuer-Audit repo if not yet cloned.
-            - Runs setup.sh to pin eranhirs/LAQuer at commit a4affb2.
-            - Adds repo root and src/ to sys.path and sets working directory.
-            - Pre-loads OPENAI_API_KEY from Colab Secrets if present.
-
-        In Local environments:
-            - Verifies that the LAQuer baseline submodule is present.
-            - Ensures repo root and src/ are in sys.path.
+        Verifies that:
+        1. The upstream eranhirs/LAQuer baseline is present at commit a4affb2.
+        2. Repository root and src/ directories are present in sys.path.
+        3. Scratch and output directories (results/, cache/) exist.
+        4. OPENAI_API_KEY is detected or loaded into the active environment.
 
         Output:
             str: Resolved absolute path to the repository root directory.
-
-        Raises:
-            FileNotFoundError: If the pinned LAQuer directory is missing
-                in a local environment where setup.sh was not yet run.
         """
-        if LAQuerBootstrap.is_colab():
-            repo_dir = LAQuerBootstrap.COLAB_REPO_DIR
-
-            if not os.path.exists(repo_dir):
-                print(
-                    "Bootstrapping: Cloning "
-                    + LAQuerBootstrap.GITHUB_REPO_URL
-                    + " into "
-                    + repo_dir
-                    + "..."
-                )
-                subprocess.run(
-                    [
-                        "git",
-                        "clone",
-                        LAQuerBootstrap.GITHUB_REPO_URL,
-                        repo_dir,
-                    ],
-                    check=True,
-                )
-
-            laquer_dir = os.path.join(repo_dir, "LAQuer")
-            if not os.path.exists(laquer_dir):
-                print("Bootstrapping: Running setup.sh in " + repo_dir + "...")
-                subprocess.run(
-                    ["bash", "setup.sh"], cwd=repo_dir, check=True
-                )
-
-            src_dir = os.path.join(repo_dir, "src")
-            for p in (repo_dir, src_dir):
-                if p not in sys.path:
-                    sys.path.insert(0, p)
-            os.chdir(repo_dir)
-
-            LAQuerBootstrap.get_openai_api_key()
-            return repo_dir
-
         repo_dir = LAQuerBootstrap.get_repo_root()
-        laquer_dir = os.path.join(repo_dir, "LAQuer")
 
+        # 1. Ensure upstream baseline submodule is pinned
+        laquer_dir = os.path.join(repo_dir, "LAQuer")
         if not os.path.exists(laquer_dir):
-            raise FileNotFoundError(
-                "Missing LAQuer submodule at: "
-                + laquer_dir
-                + ". Please run ./setup.sh from repository root."
+            print("Bootstrapping: Pinning baseline LAQuer repository...")
+            subprocess.run(
+                [
+                    "git",
+                    "clone",
+                    "https://github.com/eranhirs/LAQuer.git",
+                    laquer_dir,
+                ],
+                check=True,
+            )
+            subprocess.run(
+                ["git", "checkout", "a4affb2f39e781463a7d16cddc8baea2d162d314"],
+                cwd=laquer_dir,
+                check=True,
             )
 
+        # 2. Add repo root and src/ to sys.path
         src_dir = os.path.join(repo_dir, "src")
         for p in (repo_dir, src_dir):
             if p not in sys.path:
                 sys.path.insert(0, p)
+
+        # 3. Create required runtime directories
+        os.makedirs(os.path.join(repo_dir, "results"), exist_ok=True)
+        os.makedirs(os.path.join(repo_dir, "cache"), exist_ok=True)
+
+        # 4. Resolve credentials
+        LAQuerBootstrap.get_openai_api_key()
 
         return repo_dir
 
