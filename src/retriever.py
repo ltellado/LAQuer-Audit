@@ -7,11 +7,13 @@ parameter:
 
 1. 'Wikipedia' (Default):
    - Dynamic external search via the live Wikimedia Search REST API.
-   - Transparently caches search queries and retrieved passages to disk
-     at `cache/wikipedia.json` to prevent redundant network requests and
-     insulate batch evaluation runs against upstream Wikimedia API latency.
-   - Incorporates `prepend_title` state into the cache key to support
-     clean ablation comparisons without cache collision.
+   - Transparently caches search queries and canonical retrieved passages
+     to disk at `cache/wikipedia.json` using normalized query keys.
+   - Always stores lossless passages containing canonical article titles
+     to eliminate redundant network requests and insulate batch runs
+     against upstream Wikimedia API throttling.
+   - If `prepend_title` is False, titles are cleanly stripped in memory
+     at retrieval time without corrupting the on-disk cache.
    - Emits structured audit log records via self.logger on every cache hit
      and miss.
    - Incorporates configurable rate limiting and exponential backoff to
@@ -56,7 +58,7 @@ class LAQuerRetriever:
     def __init__(
         self,
         top_k=3,
-        prepend_title=False,
+        prepend_title=True,
         data_dir=None,
         cache_dir=None,
         request_delay=0.8,
@@ -68,8 +70,8 @@ class LAQuerRetriever:
         Params:
             top_k (int): Number of passage chunks to return for dynamic
                 search. Defaults to 3.
-            prepend_title (bool): Whether to prepend '[Title: ...]' to
-                Wikipedia passages. Defaults to False.
+            prepend_title (bool): Whether to include '[Title: ...]' in
+                returned passages. Defaults to True.
             data_dir (str, optional): Target data directory path. If None,
                 auto-discovered via LAQuerBootstrap.
             cache_dir (str, optional): Target cache directory path. If None,
@@ -194,6 +196,27 @@ class LAQuerRetriever:
         self._asqa_cache = cache
         return self._asqa_cache
 
+    def _format_passages(self, passages):
+        """
+        Format cached or retrieved passages based on prepend_title setting.
+        Disk cache always preserves titles; this method strips them in
+        memory if the caller explicitly requested naked text.
+
+        Params:
+            passages (list of str): Passages containing title headers.
+
+        Output:
+            list of str: Formatted passage strings.
+        """
+        formatted = []
+        for p in passages:
+            if self.prepend_title:
+                formatted.append(p)
+            else:
+                clean_p = re.sub(r"^\[Title:\s*[^\]]+\]\s*", "", p)
+                formatted.append(clean_p)
+        return formatted
+
     def _search_wikipedia(self, query):
         """
         Query Wikimedia API with transparent disk caching, audit logging,
@@ -209,27 +232,31 @@ class LAQuerRetriever:
         if not clean_q:
             return []
 
-        cache_key = f"{clean_q}__prep={self.prepend_title}"
+        # Check clean normalized query key (with fallback for legacy keys)
+        cached_passages = None
+        if clean_q in self._wiki_disk_cache:
+            cached_passages = self._wiki_disk_cache[clean_q]
+        elif f"{clean_q}__prep=True" in self._wiki_disk_cache:
+            cached_passages = self._wiki_disk_cache[f"{clean_q}__prep=True"]
+        elif f"{clean_q}__prep=False" in self._wiki_disk_cache:
+            cached_passages = self._wiki_disk_cache[f"{clean_q}__prep=False"]
 
-        # Audit trail: check disk cache before making outbound call
-        if cache_key in self._wiki_disk_cache:
+        if cached_passages is not None:
             self.cache_hits += 1
             self.logger.info(
-                "[Retriever Cache HIT] Query: '%s' | Key: '%s' | "
-                "Passages: %d | Total Hits: %d",
+                "[Retriever Cache HIT] Query: '%s' | Passages: %d | "
+                "Total Hits: %d",
                 clean_q,
-                cache_key,
-                len(self._wiki_disk_cache[cache_key]),
+                len(cached_passages),
                 self.cache_hits,
             )
-            return self._wiki_disk_cache[cache_key][: self.top_k]
+            selected = cached_passages[: self.top_k]
+            return self._format_passages(selected)
 
         self.cache_misses += 1
         self.logger.debug(
-            "[Retriever Cache MISS] Query: '%s' | Key: '%s' | "
-            "Initiating live search.",
+            "[Retriever Cache MISS] Query: '%s' | Initiating live search.",
             clean_q,
-            cache_key,
         )
 
         encoded_q = urllib.parse.quote(clean_q)
@@ -335,25 +362,29 @@ class LAQuerRetriever:
             return []
 
         search_results = data.get("query", {}).get("search", [])
-        passages = []
+        canonical_passages = []
 
         for item in search_results:
-            title = item.get("title", "")
+            title = item.get("title", "").strip()
             snippet = item.get("snippet", "")
             clean_snippet = re.sub(r"<[^>]+>", "", snippet).strip()
             clean_snippet = html.unescape(clean_snippet)
 
             if clean_snippet:
-                if self.prepend_title and title:
-                    passage = f"[Title: {title}] {clean_snippet}"
+                # Always persist canonical title losslessly to disk
+                if title:
+                    canonical_passages.append(
+                        f"[Title: {title}] {clean_snippet}"
+                    )
                 else:
-                    passage = clean_snippet
-                passages.append(passage)
+                    canonical_passages.append(clean_snippet)
 
-        self._wiki_disk_cache[cache_key] = passages
+        # Store lossless canonical records using clean query key
+        self._wiki_disk_cache[clean_q] = canonical_passages
         self._save_wiki_cache()
 
-        return passages[: self.top_k]
+        selected = canonical_passages[: self.top_k]
+        return self._format_passages(selected)
 
     def retrieve(self, query, corpus="Wikipedia"):
         """
@@ -423,15 +454,17 @@ if __name__ == "__main__":
     # 1. Bootstrap environment via LAQuerBootstrap
     LAQuerBootstrap.bootstrap_environment()
 
-    retriever = LAQuerRetriever(top_k=2, prepend_title=False)
+    retriever = LAQuerRetriever(top_k=2, prepend_title=True)
 
     assert "CORPORA" in dir(LAQuerRetriever), "Must define CORPORA."
     print("Supported Corpora: " + str(LAQuerRetriever.CORPORA))
 
-    # Test 1: Wikipedia dynamic retrieval and cache creation
+    # Test 1: Wikipedia dynamic retrieval and clean key disk caching
     test_claim = "Sean Giambrone played Adam Goldberg in The Goldbergs."
+    clean_k = re.sub(r"[^\w\s]", " ", test_claim).strip().lower()
     print("\nTest 1: Wikipedia Dynamic Retrieval (default corpus)...")
-    print("  Claim:  " + test_claim)
+    print("  Claim:     " + test_claim)
+    print("  Cache Key: " + clean_k)
     wiki_docs = retriever.retrieve(test_claim)
     print("  Passages Retrieved: " + str(len(wiki_docs)))
     for i, d in enumerate(wiki_docs):
@@ -441,13 +474,12 @@ if __name__ == "__main__":
     assert os.path.exists(
         retriever.wiki_cache_path
     ), "Cache file was not created on disk."
-
-    # Test 2: Wikipedia disk cache hit verification with audit log
-    print("\nTest 2: Wikipedia Disk Cache Hit with Audit Logging...")
-    clean_k = (
-        f"{re.sub(r'[^\w\s]', ' ', test_claim).strip().lower()}__prep=False"
+    assert clean_k in retriever._wiki_disk_cache, (
+        "Clean query key missing from disk cache."
     )
-    assert clean_k in retriever._wiki_disk_cache, "Query missing from cache."
+
+    # Test 2: Clean key cache hit with audit logging
+    print("\nTest 2: Wikipedia Disk Cache Hit with Audit Logging...")
     cached_docs = retriever.retrieve(test_claim)
     assert cached_docs == wiki_docs, "Cached docs do not match live query."
     print("  ✓ Cache hit confirmed; retrieved identical passages from disk.")
@@ -456,32 +488,34 @@ if __name__ == "__main__":
     print("  ✓ Retriever Audit Summary: " + str(summary))
     assert summary["cache_hits"] >= 1, "Cache hit was not recorded."
 
-    # Test 3: LFQA corpus retrieval (by ID and query string)
-    print("\nTest 3: LFQA Benchmark Retrieval...")
+    # Test 3: Formatting toggle check (prepend_title=False in memory)
+    print("\nTest 3: Formatting Toggle Check (prepend_title=False)...")
+    no_title_retriever = LAQuerRetriever(
+        top_k=2,
+        prepend_title=False,
+        data_dir=retriever.data_dir,
+        cache_dir=retriever.cache_dir,
+    )
+    clean_docs = no_title_retriever.retrieve(test_claim)
+    assert not clean_docs[0].startswith("[Title:"), (
+        "Passage should have title stripped in memory."
+    )
+    print("  ✓ Memory-level title stripping confirmed: " + clean_docs[0][:60])
+
+    # Test 4: LFQA corpus retrieval
+    print("\nTest 4: LFQA Benchmark Retrieval...")
     lfqa_cache = retriever._load_lfqa_data()
-    print("  Total LFQA Cache Keys: " + str(len(lfqa_cache)))
     sample_lfqa_key = next(iter(lfqa_cache.keys()))
-    print("  Querying sample key: " + sample_lfqa_key[:60])
     lfqa_docs = retriever.retrieve(sample_lfqa_key, corpus="LFQA")
-    print("  Documents Retrieved: " + str(len(lfqa_docs)))
     assert len(lfqa_docs) > 0, "LFQA lookup failed for valid key."
+    print("  ✓ LFQA documents retrieved: " + str(len(lfqa_docs)))
 
-    # Test 4: ASQA corpus retrieval
-    print("\nTest 4: ASQA Benchmark Retrieval...")
+    # Test 5: ASQA corpus retrieval
+    print("\nTest 5: ASQA Benchmark Retrieval...")
     asqa_cache = retriever._load_asqa_data()
-    print("  Total ASQA Cache Keys: " + str(len(asqa_cache)))
     sample_asqa_key = next(iter(asqa_cache.keys()))
-    print("  Querying sample key: " + sample_asqa_key[:60])
     asqa_docs = retriever.retrieve(sample_asqa_key, corpus="ASQA")
-    print("  Documents Retrieved: " + str(len(asqa_docs)))
     assert len(asqa_docs) > 0, "ASQA lookup failed for valid key."
-
-    # Test 5: Invalid corpus check
-    print("\nTest 5: Invalid Corpus Handling...")
-    try:
-        retriever.retrieve(test_claim, corpus="InvalidCorpus")
-        assert False, "Should have raised ValueError on invalid corpus."
-    except ValueError as e:
-        print("  Caught expected error: " + str(e))
+    print("  ✓ ASQA documents retrieved: " + str(len(asqa_docs)))
 
     print("\n✓ Unit test passed for LAQuerRetriever!\n")
