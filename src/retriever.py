@@ -12,6 +12,10 @@ parameter:
      insulate batch evaluation runs against upstream Wikimedia API latency.
    - Incorporates `prepend_title` state into the cache key to support
      clean ablation comparisons without cache collision.
+   - Emits structured audit log records via self.logger on every cache hit
+     and miss.
+   - Incorporates configurable rate limiting and exponential backoff to
+     gracefully handle HTTP 429 throttling and transient network errors.
 
 2. 'LFQA':
    - Static benchmark lookup over the 45 test instances in
@@ -27,9 +31,13 @@ parameter:
 
 import html
 import json
+import logging
 import os
+import random
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from bootstrap import LAQuerBootstrap
@@ -39,6 +47,8 @@ from dataset import LAQuerDataset
 class LAQuerRetriever:
     """
     Unified evidence retriever across Wikipedia, LFQA, and ASQA corpora.
+    Provides disk-backed caching with explicit audit trails and robust
+    rate-limiting resilience against upstream API throttling.
     """
 
     CORPORA = ["WIKIPEDIA", "LFQA", "ASQA"]
@@ -49,6 +59,8 @@ class LAQuerRetriever:
         prepend_title=False,
         data_dir=None,
         cache_dir=None,
+        request_delay=0.8,
+        max_retries=3,
     ):
         """
         Initialize retriever with ranking preferences and cache paths.
@@ -62,9 +74,25 @@ class LAQuerRetriever:
                 auto-discovered via LAQuerBootstrap.
             cache_dir (str, optional): Target cache directory path. If None,
                 auto-discovered as 'cache' under repo root.
+            request_delay (float): Politeness sleep in seconds prior to API
+                calls. Defaults to 0.8.
+            max_retries (int): Maximum retry attempts for throttled HTTP
+                requests. Defaults to 3.
         """
         self.top_k = top_k
         self.prepend_title = prepend_title
+        self.request_delay = request_delay
+        self.max_retries = max_retries
+
+        # Instance-level logger
+        self.logger = logging.getLogger(self.__class__.__name__)
+
+        # Telemetry counters for cache and network audit trail
+        self.cache_hits = 0
+        self.cache_misses = 0
+        self.live_requests = 0
+        self.rate_limit_retries = 0
+
         self.root_dir = LAQuerBootstrap.get_repo_root()
         self.data_dir = data_dir or os.path.join(self.root_dir, "data")
         self.cache_dir = cache_dir or os.path.join(self.root_dir, "cache")
@@ -168,7 +196,8 @@ class LAQuerRetriever:
 
     def _search_wikipedia(self, query):
         """
-        Query Wikimedia API with transparent disk caching.
+        Query Wikimedia API with transparent disk caching, audit logging,
+        politeness delays, and exponential backoff retry handling.
 
         Params:
             query (str): Search string or atomic claim.
@@ -182,8 +211,26 @@ class LAQuerRetriever:
 
         cache_key = f"{clean_q}__prep={self.prepend_title}"
 
+        # Audit trail: check disk cache before making outbound call
         if cache_key in self._wiki_disk_cache:
+            self.cache_hits += 1
+            self.logger.info(
+                "[Retriever Cache HIT] Query: '%s' | Key: '%s' | "
+                "Passages: %d | Total Hits: %d",
+                clean_q,
+                cache_key,
+                len(self._wiki_disk_cache[cache_key]),
+                self.cache_hits,
+            )
             return self._wiki_disk_cache[cache_key][: self.top_k]
+
+        self.cache_misses += 1
+        self.logger.debug(
+            "[Retriever Cache MISS] Query: '%s' | Key: '%s' | "
+            "Initiating live search.",
+            clean_q,
+            cache_key,
+        )
 
         encoded_q = urllib.parse.quote(clean_q)
         url = (
@@ -191,13 +238,100 @@ class LAQuerRetriever:
             f"&srsearch={encoded_q}&format=json&srlimit={self.top_k}"
         )
 
-        headers = {"User-Agent": "LAQuerAuditResearch/1.0 (Contact: local)"}
-        req = urllib.request.Request(url, headers=headers)
+        headers = {
+            "User-Agent": (
+                "Tellbrite-BriteIQ-LAQuerAudit/1.0 "
+                "(engineering@tellbrite.com; Academic NLP Research)"
+            )
+        }
 
-        try:
-            with urllib.request.urlopen(req, timeout=5) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except Exception:
+        data = None
+        for attempt in range(self.max_retries):
+            # Enforce politeness spacing before outbound HTTP call
+            if self.request_delay > 0:
+                time.sleep(self.request_delay)
+
+            self.live_requests += 1
+            req = urllib.request.Request(url, headers=headers)
+
+            try:
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    raw_data = resp.read().decode("utf-8")
+                    data = json.loads(raw_data)
+                break
+
+            except urllib.error.HTTPError as err:
+                if err.code == 429:
+                    self.rate_limit_retries += 1
+                    retry_header = err.headers.get("Retry-After")
+                    try:
+                        retry_after = (
+                            int(retry_header) if retry_header else 2
+                        )
+                    except (TypeError, ValueError):
+                        retry_after = 2
+                    sleep_time = retry_after + random.uniform(0.5, 1.5)
+                    self.logger.warning(
+                        "[Retriever 429 Throttled] Query: '%s' | Retrying in "
+                        "%.2fs (Attempt %d/%d)...",
+                        clean_q,
+                        sleep_time,
+                        attempt + 1,
+                        self.max_retries,
+                    )
+                    time.sleep(sleep_time)
+                    continue
+
+                if err.code in (500, 502, 503, 504):
+                    if attempt < self.max_retries - 1:
+                        sleep_time = (2 ** attempt) + random.uniform(
+                            0.5, 1.0
+                        )
+                        self.logger.warning(
+                            "[Retriever %d Server Error] Query: '%s' | "
+                            "Backing off for %.2fs (Attempt %d/%d)...",
+                            err.code,
+                            clean_q,
+                            sleep_time,
+                            attempt + 1,
+                            self.max_retries,
+                        )
+                        time.sleep(sleep_time)
+                        continue
+
+                self.logger.error(
+                    "[Retriever HTTP Error] Code %d for query '%s': %s",
+                    err.code,
+                    clean_q,
+                    err.reason,
+                )
+                return []
+
+            except (urllib.error.URLError, TimeoutError, Exception) as err:
+                if attempt < self.max_retries - 1:
+                    sleep_time = (2 ** attempt) + random.uniform(0.5, 1.0)
+                    self.logger.warning(
+                        "[Retriever Network Error] %s for query '%s' | "
+                        "Backing off for %.2fs (Attempt %d/%d)...",
+                        str(err),
+                        clean_q,
+                        sleep_time,
+                        attempt + 1,
+                        self.max_retries,
+                    )
+                    time.sleep(sleep_time)
+                    continue
+
+                self.logger.error(
+                    "[Retriever Failed] Exceeded %d retries for query "
+                    "'%s'. Final error: %s",
+                    self.max_retries,
+                    clean_q,
+                    str(err),
+                )
+                return []
+
+        if data is None:
             return []
 
         search_results = data.get("query", {}).get("search", [])
@@ -258,8 +392,32 @@ class LAQuerRetriever:
 
         return []
 
+    def get_audit_summary(self):
+        """
+        Return a formatted dictionary summarizing retrieval and cache metrics.
+
+        Output:
+            dict: Summary metrics for audit reporting.
+        """
+        total = self.cache_hits + self.cache_misses
+        hit_rate = (
+            (self.cache_hits / total * 100.0) if total > 0 else 0.0
+        )
+        return {
+            "total_queries": total,
+            "cache_hits": self.cache_hits,
+            "cache_misses": self.cache_misses,
+            "cache_hit_rate_pct": round(hit_rate, 2),
+            "live_http_requests": self.live_requests,
+            "rate_limit_retries": self.rate_limit_retries,
+        }
+
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
     print("=== [Unit Test] LAQuerRetriever ===")
 
     # 1. Bootstrap environment via LAQuerBootstrap
@@ -284,13 +442,19 @@ if __name__ == "__main__":
         retriever.wiki_cache_path
     ), "Cache file was not created on disk."
 
-    # Test 2: Wikipedia cache hit verification
-    print("\nTest 2: Wikipedia Disk Cache Hit...")
-    clean_k = f"{re.sub(r'[^\w\s]', ' ', test_claim).strip().lower()}__prep=False"
+    # Test 2: Wikipedia disk cache hit verification with audit log
+    print("\nTest 2: Wikipedia Disk Cache Hit with Audit Logging...")
+    clean_k = (
+        f"{re.sub(r'[^\w\s]', ' ', test_claim).strip().lower()}__prep=False"
+    )
     assert clean_k in retriever._wiki_disk_cache, "Query missing from cache."
     cached_docs = retriever.retrieve(test_claim)
     assert cached_docs == wiki_docs, "Cached docs do not match live query."
     print("  ✓ Cache hit confirmed; retrieved identical passages from disk.")
+
+    summary = retriever.get_audit_summary()
+    print("  ✓ Retriever Audit Summary: " + str(summary))
+    assert summary["cache_hits"] >= 1, "Cache hit was not recorded."
 
     # Test 3: LFQA corpus retrieval (by ID and query string)
     print("\nTest 3: LFQA Benchmark Retrieval...")
