@@ -1,5 +1,5 @@
 """
-Post-Hoc Attribution Extension Runner for Closed-Book Generation (ASQA).
+LAQuer Extension Experiment Runner for Post-Hoc Attribution (ASQA).
 
 This module drives the experimental extension evaluating LAQuer on
 closed-book generations over the ASQA dataset:
@@ -40,7 +40,7 @@ from retriever import LAQuerRetriever
 from pipeline import LAQuerPipeline
 
 
-class LAQuerExtensionRunner:
+class LAQuerExtension:
     """
     Orchestrates the post-hoc attribution extension benchmark over ASQA.
     """
@@ -82,7 +82,7 @@ class LAQuerExtensionRunner:
         os.makedirs(self.output_dir, exist_ok=True)
         self.checkpoint_path = os.path.join(
             self.output_dir,
-            checkpoint_file or "asqa_extension.jsonl",
+            checkpoint_file or "asqa_checkpoint.jsonl",
         )
 
         self.dataset_manager = LAQuerDataset(data_dir=self.data_dir)
@@ -314,7 +314,7 @@ class LAQuerExtensionRunner:
 
         # Save benchmark summary JSON
         summary_path = os.path.join(
-            self.output_dir, "asqa_extension_summary.json"
+            self.output_dir, "asqa_summary.json"
         )
         with open(summary_path, "w", encoding="utf-8") as f:
             json.dump(summary_metrics, f, indent=2)
@@ -414,8 +414,8 @@ if __name__ == "__main__":
     LAQuerBootstrap.bootstrap_environment()
 
     # 2. Run benchmark
-    runner = LAQuerExtensionRunner(
+    runner = LAQuerExtension(
         request_delay=args.delay,
-        checkpoint_file="asqa_extension.jsonl",
+        checkpoint_file="asqa_checkpoint.jsonl",
     )
     runner.run_benchmark(limit=args.limit, restart=args.restart)
