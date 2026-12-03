@@ -5,7 +5,7 @@ This module unifies generation, atomic claim decomposition, source
 localization, and NLI verification into a cohesive framework supporting
 both experimental settings of the project:
 
-1. Reproduction Pipeline (In-Context / Content-Grounded):
+1. Reproduction Pipeline (Content-Grounded):
    - Setting: The model generates an answer given candidate source texts.
    - Flow: (Query + Sources) -> Generator -> Decomposer -> Localizer
      -> Verifier.
@@ -19,9 +19,13 @@ both experimental settings of the project:
    - Audits ungrounded drafts against live external knowledge, categorizing
      discrepancies into Retrieval Misses, Temporal Drift, and
      Parametric Hallucinations.
+   - Decouples source titles for clean verbatim localization while
+     injecting bracketed document title framing into the NLI premise.
 """
 
+import logging
 import os
+import re
 import sys
 from bootstrap import LAQuerBootstrap
 from generator import LAQuerGenerator
@@ -56,19 +60,24 @@ class LAQuerPipeline:
             verifier (LAQuerVerifier, optional): DeBERTa-v3 NLI verifier.
             api_key (str, optional): OpenAI API key; defaults to env.
         """
+        self.logger = logging.getLogger(self.__class__.__name__)
+
         resolved_key = api_key or LAQuerBootstrap.get_openai_api_key()
 
         self.generator = generator or LAQuerGenerator(api_key=resolved_key)
         self.decomposer = decomposer or LAQuerDecomposer(
             api_key=resolved_key
         )
-        self.retriever = retriever or LAQuerRetriever()
+        self.retriever = retriever or LAQuerRetriever(prepend_title=True)
         self.localizer = localizer or LAQuerLocalizer(api_key=resolved_key)
         self.verifier = verifier or LAQuerVerifier()
 
     def attribute_claims(self, source_texts, claims):
         """
         Localize and verify attribution for a list of target claims.
+        Strips title delimiters to keep localizer input clean and verbatim,
+        while anchoring the DeBERTa-v3 NLI verifier premise with the
+        canonical bracketed title convention [Title: ...].
 
         Params:
             source_texts (list of str): Reference candidate passages.
@@ -77,20 +86,48 @@ class LAQuerPipeline:
         Output:
             list of dict: List of audited claim outcome dictionaries.
         """
-        total_source_chars = sum(len(src) for src in source_texts)
+        # Extract article titles and produce clean passages for localizer
+        titles = []
+        clean_sources = []
+
+        for src in source_texts:
+            match = re.match(
+                r"^\[Title:\s*([^\]]+)\]\s*(.*)$", src, flags=re.DOTALL
+            )
+            if match:
+                article_title = match.group(1).strip()
+                passage_body = match.group(2).strip()
+                if article_title and article_title not in titles:
+                    titles.append(article_title)
+                clean_sources.append(
+                    passage_body if passage_body else src
+                )
+            else:
+                clean_sources.append(src)
+
+        total_source_chars = sum(len(src) for src in clean_sources)
         results = []
 
         for item in claims:
             target_claim = item["target_claim"]
-            loc_res = self.localizer.localize(source_texts, target_claim)
 
-            if loc_res["spans"]:
-                premise = " ".join(loc_res["spans"])
+            # 1. Localize strictly over clean prose (no bracket noise)
+            loc_res = self.localizer.localize(clean_sources, target_claim)
+            spans = loc_res.get("spans", [])
+            raw_premise = " ".join(spans).strip()
+
+            # 2. Canonical bracketed title convention for verifier
+            if titles and raw_premise:
+                primary_title = titles[0]
+                verifier_premise = f"[Title: {primary_title}] {raw_premise}"
             else:
-                premise = ""
+                verifier_premise = raw_premise
 
-            if premise:
-                ver_res = self.verifier.verify(premise, target_claim)
+            # 3. Evaluate entailment under DeBERTa-v3
+            if verifier_premise:
+                ver_res = self.verifier.verify(
+                    verifier_premise, target_claim
+                )
             else:
                 ver_res = {
                     "is_entailed": False,
@@ -98,7 +135,7 @@ class LAQuerPipeline:
                     "predicted_label": "neutral",
                 }
 
-            loc_char_len = len(premise)
+            loc_char_len = len(raw_premise)
             if total_source_chars > 0:
                 comp_ratio = round(
                     (1 - (loc_char_len / total_source_chars)) * 100, 2
@@ -106,12 +143,20 @@ class LAQuerPipeline:
             else:
                 comp_ratio = 0.0
 
+            self.logger.debug(
+                "Claim: '%s' | Entailed: %s (%.4f) | Label: %s",
+                target_claim[:60],
+                ver_res["is_entailed"],
+                ver_res["entailment_prob"],
+                ver_res["predicted_label"],
+            )
+
             results.append(
                 {
                     "sentence": item.get("sentence", ""),
                     "atomic_fact": item.get("atomic_fact", ""),
                     "target_claim": target_claim,
-                    "localized_spans": loc_res["spans"],
+                    "localized_spans": spans,
                     "all_verbatim": loc_res["all_verbatim"],
                     "source_char_len": total_source_chars,
                     "localized_char_len": loc_char_len,
@@ -141,7 +186,9 @@ class LAQuerPipeline:
             dict: Complete execution record including metrics.
         """
         if response is None:
-            gen_res = self.generator.generate(query, source_texts=source_texts)
+            gen_res = self.generator.generate(
+                query, source_texts=source_texts
+            )
             ans = gen_res["text"]
         else:
             ans = response
@@ -236,6 +283,19 @@ class LAQuerPipeline:
             else 0.0
         )
 
+        audit_summary = {}
+        if hasattr(self.retriever, "get_audit_summary"):
+            audit_summary = self.retriever.get_audit_summary()
+
+        self.logger.info(
+            "Post-hoc run complete: Query '%s' | Claims: %d | "
+            "Entailment: %.2f%% | Cache hit rate: %.1f%%",
+            query[:50],
+            num_claims,
+            entail_rate,
+            audit_summary.get("cache_hit_rate_pct", 0.0),
+        )
+
         return {
             "mode": "posthoc_extension",
             "query": query,
@@ -243,11 +303,16 @@ class LAQuerPipeline:
             "response": ans,
             "num_claims_evaluated": num_claims,
             "entailment_rate": round(entail_rate, 2),
+            "retriever_audit": audit_summary,
             "claims": audited_claims,
         }
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
     print("=== [Unit Test] LAQuerPipeline ===")
 
     # 1. Bootstrap environment via LAQuerBootstrap
@@ -296,7 +361,7 @@ if __name__ == "__main__":
     ), "Localized spans should be 100% verbatim."
 
     # ---------------------------------------------------------
-    # Test 2: Post-Hoc Closed-Book Audit Pipeline
+    # Test 2: Post-Hoc Closed-Book Audit Pipeline (Bracketed Title)
     # ---------------------------------------------------------
     print("\n[2/2] Testing Post-Hoc Closed-Book Audit Pipeline...")
     posthoc_query = "Who played Adam Goldberg in The Goldbergs?"
@@ -317,12 +382,15 @@ if __name__ == "__main__":
     print("  Audited Draft:    " + posthoc_res["response"])
     print("  Claims Evaluated: " + str(posthoc_res["num_claims_evaluated"]))
     print("  Entailment Rate:  " + f"{posthoc_res['entailment_rate']}%")
+    if posthoc_res.get("retriever_audit"):
+        print("  Retriever Audit:  " + str(posthoc_res["retriever_audit"]))
 
     for i, c in enumerate(posthoc_res["claims"]):
         print(f"\n  Audited Claim [{i + 1}]: {c['target_claim']}")
         print(f"    Retrieved Sources: {len(c['retrieved_sources'])}")
         print(f"    Localized Spans:   {c['localized_spans']}")
         print(f"    NLI Label:         {c['predicted_label']}")
+        print(f"    Entailment Prob:   {c['entailment_prob']:.4f}")
         print(f"    Is Entailed:       {c['is_entailed']}")
 
     assert posthoc_res["num_claims_evaluated"] > 0, "No claims evaluated."
