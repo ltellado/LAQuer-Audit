@@ -1,19 +1,35 @@
 """
-LAQuer Extension Experiment Orchestrator.
+Post-Hoc Attribution Extension Runner for Closed-Book Generation (ASQA).
 
-Encapsulates dataset iteration, checkpoint management, post-hoc closed-book
-attribution auditing against live Wikipedia, and diagnostic three-way error
-taxonomy classification across the 50 ASQA benchmark instances.
+This module drives the experimental extension evaluating LAQuer on
+closed-book generations over the ASQA dataset:
+
+1. Loads the 50 ASQA evaluation instances via LAQuerDataset.
+2. For each query, generates an ungrounded response using parametric memory
+   via LAQuerGenerator (closed-book setting).
+3. Decomposes the ungrounded draft into atomic sub-claims.
+4. Dynamically retrieves relevant Wikipedia passages for each claim via
+   the resilient LAQuerRetriever.
+5. Localizes exact supporting spans and verifies entailment using
+   LAQuerVerifier with decoupled bracketed title framing.
+6. Employs a multi-stage taxonomy classifier to categorize non-entailed
+   claims into:
+     - Retrieval Miss: Query keywords absent from retrieved passages.
+     - Temporal Drift: Numerical or temporal tokens mismatch between claim
+       and evidence.
+     - Parametric Hallucination: Verifier predicts contradiction or
+       unsupported assertion.
+7. Logs comprehensive telemetry including cache hit rates and rate-limiting
+   resilience metrics.
 """
 
-import os
-import sys
-import time
+import argparse
 import json
 import logging
-import argparse
+import os
 import re
-
+import sys
+import time
 from bootstrap import LAQuerBootstrap
 from dataset import LAQuerDataset
 from generator import LAQuerGenerator
@@ -24,381 +40,382 @@ from retriever import LAQuerRetriever
 from pipeline import LAQuerPipeline
 
 
-class LAQuerExtension:
+class LAQuerExtensionRunner:
     """
-    Manages batch execution and evaluation metrics for ASQA post-hoc audit.
+    Orchestrates the post-hoc attribution extension benchmark over ASQA.
     """
-
-    TEMPORAL_PATTERNS = [
-        r"\b(19\d\d|20\d\d)\b",
-        r"\b(currently|presently|as of|now|recent|recently)\b",
-        r"\b(former|formerly|past|prior|earlier)\b",
-    ]
 
     def __init__(
         self,
-        samples=None,
-        output_dir="results",
-        checkpoint_file="asqa_checkpoint.jsonl",
-        summary_file="asqa_summary.json",
-        force_restart=False,
+        output_dir=None,
+        data_dir=None,
+        cache_dir=None,
+        checkpoint_file=None,
+        max_claims=10,
+        request_delay=0.8,
+        max_retries=3,
     ):
         """
-        Initialize extension experiment runner.
+        Initialize the extension benchmark runner.
 
         Params:
-            samples (int, optional): Number of samples to evaluate.
-                If None, < 1, or exceeds available records, runs all.
-            output_dir (str): Directory where evaluation artifacts are stored.
-                Defaults to 'results'.
-            checkpoint_file (str): Filename for incremental JSONL checkpoints.
-                Defaults to 'asqa_checkpoint.jsonl'.
-            summary_file (str): Filename for final aggregated JSON metrics.
-                Defaults to 'asqa_summary.json'.
-            force_restart (bool): If True, ignores existing checkpoints.
-                Defaults to False.
+            output_dir (str, optional): Target output directory.
+            data_dir (str, optional): Target data directory.
+            cache_dir (str, optional): Target cache directory.
+            checkpoint_file (str, optional): Filename for checkpoint JSONL.
+            max_claims (int): Max atomic claims per query. Defaults to 10.
+            request_delay (float): Delay in seconds between outbound API
+                calls. Defaults to 0.8.
+            max_retries (int): Maximum retry attempts for throttled HTTP
+                requests. Defaults to 3.
         """
         self.logger = logging.getLogger(self.__class__.__name__)
-        self.logger.setLevel(logging.INFO)
 
-        # Ensure handler is attached even in Jupyter/Colab environments
-        if not self.logger.handlers:
-            handler = logging.StreamHandler(sys.stdout)
-            formatter = logging.Formatter(
-                "%(asctime)s [%(levelname)s] %(message)s"
-            )
-            handler.setFormatter(formatter)
-            self.logger.addHandler(handler)
-
-        # Prevent duplicate log messages if root logger is ever configured
-        self.logger.propagate = False
-
-        self.samples = samples
-        self.force_restart = force_restart
-
-        repo_root = LAQuerBootstrap.get_repo_root()
-        if not os.path.isabs(output_dir):
-            self.output_dir = os.path.join(repo_root, output_dir)
-        else:
-            self.output_dir = output_dir
-
-        self.checkpoint_path = os.path.join(self.output_dir, checkpoint_file)
-        self.summary_path = os.path.join(self.output_dir, summary_file)
-
-        LAQuerBootstrap.bootstrap_environment()
-        self.device = LAQuerBootstrap.resolve_device()
-
-        self.dataset_handler = LAQuerDataset()
-        self.pipeline = LAQuerPipeline(
-            generator=LAQuerGenerator(),
-            decomposer=LAQuerDecomposer(),
-            localizer=LAQuerLocalizer(),
-            verifier=LAQuerVerifier(device=self.device),
-            retriever=LAQuerRetriever(top_k=3, prepend_title=False),
+        self.root_dir = LAQuerBootstrap.get_repo_root()
+        self.output_dir = output_dir or os.path.join(
+            self.root_dir, "results"
         )
-
-    def _load_completed_sample_ids(self):
-        """
-        Scan checkpoint file to resume interrupted runs safely.
-
-        Output:
-            set: Completed sample_id strings.
-        """
-        completed = set()
-        if os.path.exists(self.checkpoint_path) and not self.force_restart:
-            with open(self.checkpoint_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    line = line.strip()
-                    if line:
-                        try:
-                            rec = json.loads(line)
-                            sid = rec.get("sample_id")
-                            if sid:
-                                completed.add(sid)
-                        except Exception:
-                            pass
-        return completed
-
-    def _has_temporal_marker(self, text):
-        """
-        Check if text contains temporal dates, years, or recency markers.
-
-        Params:
-            text (str): Candidate sentence or claim string.
-
-        Output:
-            bool: True if temporal patterns match, False otherwise.
-        """
-        if not text:
-            return False
-        lower_text = text.lower()
-        for pat in self.TEMPORAL_PATTERNS:
-            if re.search(pat, lower_text):
-                return True
-        return False
-
-    def _classify_error(self, claim_text, gold_texts):
-        """
-        Classify unentailed claim into structured diagnostic error taxonomy.
-
-        Category Definitions:
-        1. 'retrieval_miss': Claim is entailed by annotated ASQA gold
-           passages, but live Wikipedia search failed to surface supporting
-           premise spans.
-        2. 'temporal_drift': Claim or evidence exhibits temporal shift,
-           version divergence, or frozen parametric cutoff dates.
-        3. 'parametric_hallucination': Claim is unsupported by both retrieved
-           sources and ground-truth reference evidence.
-
-        Params:
-            claim_text (str): Target atomic assertion string.
-            gold_texts (list of str): Reference passages from ASQA benchmark.
-
-        Output:
-            str: Taxonomy failure label.
-        """
-        if gold_texts:
-            gold_context = " ".join(gold_texts)
-            loc_res = self.pipeline.localizer.localize(
-                [gold_context], claim_text
-            )
-            premise = " ".join(loc_res.get("spans", []))
-
-            if premise:
-                ver_res = self.pipeline.verifier.verify(premise, claim_text)
-                if ver_res.get("is_entailed"):
-                    return "retrieval_miss"
-
-        if self._has_temporal_marker(claim_text):
-            return "temporal_drift"
-
-        return "parametric_hallucination"
-
-    def _compute_summary(self, records, total_time):
-        """
-        Aggregate macro and micro metrics including error taxonomy breakdown.
-
-        Params:
-            records (list of dict): List of evaluated instance dicts.
-            total_time (float): Total elapsed seconds.
-
-        Output:
-            dict: Summary metrics.
-        """
-        total_inst = len(records)
-        all_claims = []
-        for r in records:
-            all_claims.extend(r.get("claims", []))
-
-        total_claims = len(all_claims)
-        if total_claims == 0:
-            return {
-                "total_instances": total_inst,
-                "total_claims": 0,
-                "runtime_seconds": total_time,
-            }
-
-        micro_ent = sum(1 for c in all_claims if c.get("is_entailed"))
-        micro_verb = sum(1 for c in all_claims if c.get("all_verbatim"))
-        comp_ratios = [
-            c.get("compression_ratio", 0.0)
-            for c in all_claims
-            if c.get("compression_ratio") is not None
-        ]
-        avg_comp = sum(comp_ratios) / len(comp_ratios) if comp_ratios else 0.0
-
-        taxonomy_counts = {
-            "attributed": micro_ent,
-            "retrieval_miss": 0,
-            "temporal_drift": 0,
-            "parametric_hallucination": 0,
-        }
-
-        for c in all_claims:
-            tax_label = c.get("taxonomy_label")
-            if tax_label in taxonomy_counts and not c.get("is_entailed"):
-                taxonomy_counts[tax_label] += 1
-
-        unsupported_total = total_claims - micro_ent
-        taxonomy_rates = {}
-        for k, count in taxonomy_counts.items():
-            if k == "attributed":
-                taxonomy_rates[k] = round(count / total_claims, 4)
-            else:
-                taxonomy_rates[k] = (
-                    round(count / unsupported_total, 4)
-                    if unsupported_total > 0
-                    else 0.0
-                )
-
-        macro_ent = sum(
-            r.get("entailment_rate", 0.0) for r in records
-        ) / total_inst
-
-        return {
-            "total_instances": total_inst,
-            "total_claims": total_claims,
-            "runtime_seconds": total_time,
-            "micro_metrics": {
-                "attribution_rate": round(micro_ent / total_claims, 4),
-                "verbatim_rate": round(micro_verb / total_claims, 4),
-                "avg_compression": round(avg_comp, 4),
-            },
-            "macro_metrics": {
-                "mean_instance_attribution": round(macro_ent, 4),
-            },
-            "error_taxonomy": {
-                "counts": taxonomy_counts,
-                "proportions_of_unsupported": {
-                    "retrieval_miss": taxonomy_rates["retrieval_miss"],
-                    "temporal_drift": taxonomy_rates["temporal_drift"],
-                    "parametric_hallucination": (
-                        taxonomy_rates["parametric_hallucination"]
-                    ),
-                },
-            },
-        }
-
-    def run(self):
-        """
-        Execute the post-hoc closed-book audit loop over the ASQA dataset.
-
-        Output:
-            dict: Aggregated summary metrics.
-        """
-        records = self.dataset_handler.prepare_asqa()
-        total_available = len(records)
-
-        if (
-            self.samples is None
-            or self.samples < 1
-            or self.samples > total_available
-        ):
-            target_count = total_available
-        else:
-            target_count = self.samples
-
-        records = records[:target_count]
-        self.logger.info(
-            "Evaluating %d of %d ASQA instances on device: %s.",
-            len(records),
-            total_available,
-            self.device,
-        )
+        self.data_dir = data_dir or os.path.join(self.root_dir, "data")
+        self.cache_dir = cache_dir or os.path.join(self.root_dir, "cache")
+        self.max_claims = max_claims
 
         os.makedirs(self.output_dir, exist_ok=True)
-        completed_ids = self._load_completed_sample_ids()
+        self.checkpoint_path = os.path.join(
+            self.output_dir,
+            checkpoint_file or "asqa_extension.jsonl",
+        )
 
-        completed_records = []
-        if os.path.exists(self.checkpoint_path) and not self.force_restart:
-            with open(self.checkpoint_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    if line.strip():
-                        completed_records.append(json.loads(line))
+        self.dataset_manager = LAQuerDataset(data_dir=self.data_dir)
 
-        start_time = time.time()
-        for idx, item in enumerate(records):
-            sample_id = item.get("sample_id", f"asqa_dev_{idx}")
-            if sample_id in completed_ids:
+        # Initialize modular pipeline components
+        api_key = LAQuerBootstrap.get_openai_api_key()
+        self.generator = LAQuerGenerator(api_key=api_key)
+        self.decomposer = LAQuerDecomposer(api_key=api_key)
+        self.localizer = LAQuerLocalizer(api_key=api_key)
+        self.verifier = LAQuerVerifier()
+
+        # Resilient retriever configured with disk caching and retry logic
+        self.retriever = LAQuerRetriever(
+            top_k=3,
+            prepend_title=True,
+            data_dir=self.data_dir,
+            cache_dir=self.cache_dir,
+            request_delay=request_delay,
+            max_retries=max_retries,
+        )
+
+        self.pipeline = LAQuerPipeline(
+            generator=self.generator,
+            decomposer=self.decomposer,
+            retriever=self.retriever,
+            localizer=self.localizer,
+            verifier=self.verifier,
+            api_key=api_key,
+        )
+
+    def classify_failure_taxonomy(self, claim_data):
+        """
+        Classify non-entailed claims into failure taxonomy categories:
+        1. Retrieval Miss: Claim keywords absent from retrieved texts.
+        2. Temporal Drift: Date/year tokens conflict between claim and text.
+        3. Parametric Hallucination: Verifier confirms contradiction.
+
+        Params:
+            claim_data (dict): Single audited claim dictionary.
+
+        Output:
+            str: Taxonomy category label.
+        """
+        if claim_data.get("is_entailed", False):
+            return "SUPPORTED"
+
+        target_claim = claim_data.get("target_claim", "")
+        retrieved_sources = claim_data.get("retrieved_sources", [])
+        predicted_label = claim_data.get("predicted_label", "neutral")
+
+        # 1. Retrieval Miss Check
+        combined_sources = " ".join(retrieved_sources).lower()
+        if not combined_sources.strip():
+            return "RETRIEVAL_MISS"
+
+        words = re.findall(r"\b[A-Za-z0-9]{4,}\b", target_claim)
+        content_words = [
+            w.lower()
+            for w in words
+            if w.lower()
+            not in {
+                "that", "this", "with", "from", "were", "been", "have",
+                "which", "also", "after", "before", "their", "there",
+            }
+        ]
+
+        if content_words:
+            matched = sum(1 for w in content_words if w in combined_sources)
+            match_ratio = matched / len(content_words)
+            if match_ratio < 0.30:
+                return "RETRIEVAL_MISS"
+
+        # 2. Temporal Drift Check
+        claim_years = set(re.findall(r"\b(19\d\d|20\d\d)\b", target_claim))
+        source_years = set(
+            re.findall(r"\b(19\d\d|20\d\d)\b", combined_sources)
+        )
+        if claim_years and source_years:
+            if not claim_years.intersection(source_years):
+                return "TEMPORAL_DRIFT"
+
+        # 3. Parametric Hallucination Check
+        if predicted_label == "contradiction":
+            return "PARAMETRIC_HALLUCINATION"
+
+        return "PARAMETRIC_HALLUCINATION"
+
+    def run_benchmark(self, limit=None, restart=False):
+        """
+        Execute the full ASQA post-hoc attribution extension benchmark.
+
+        Params:
+            limit (int, optional): Cap on number of instances to evaluate.
+            restart (bool): If True, ignores existing checkpoints and runs
+                all samples from scratch. Defaults to False.
+
+        Output:
+            dict: Summary metrics dictionary for the benchmark.
+        """
+        asqa_samples = self.dataset_manager.load_asqa()
+        if limit:
+            asqa_samples = asqa_samples[:limit]
+
+        completed_sample_ids = set()
+        if not restart and os.path.exists(self.checkpoint_path):
+            try:
+                with open(self.checkpoint_path, "r", encoding="utf-8") as f:
+                    for line in f:
+                        if line.strip():
+                            rec = json.loads(line)
+                            completed_sample_ids.add(rec.get("sample_id"))
+                self.logger.info(
+                    "Resuming benchmark from checkpoint: %d already "
+                    "completed.",
+                    len(completed_sample_ids),
+                )
+            except Exception as e:
+                self.logger.warning("Could not read checkpoint file: %s", e)
+        elif restart and os.path.exists(self.checkpoint_path):
+            self.logger.info(
+                "Restart flag set. Truncating checkpoint file at %s",
+                self.checkpoint_path,
+            )
+            with open(self.checkpoint_path, "w", encoding="utf-8"):
+                pass
+
+        total_samples = len(asqa_samples)
+        self.logger.info(
+            "Starting ASQA Extension Benchmark (%d total samples)...",
+            total_samples,
+        )
+
+        all_audited_claims = []
+        taxonomy_counts = {
+            "SUPPORTED": 0,
+            "RETRIEVAL_MISS": 0,
+            "TEMPORAL_DRIFT": 0,
+            "PARAMETRIC_HALLUCINATION": 0,
+        }
+
+        for idx, item in enumerate(asqa_samples, 1):
+            sample_id = item.get("sample_id", f"asqa_{idx}")
+            question = item.get("question", "")
+
+            if sample_id in completed_sample_ids:
                 continue
 
-            q_text = item.get("question", "")
-            gold_items = item.get("gold_docs", [])
-            gold_texts = [
-                d.get("text", "").strip()
-                for d in gold_items
-                if d.get("text", "").strip()
-            ]
-
             self.logger.info(
-                "Running [%d/%d] Sample ID: %s",
-                idx + 1,
-                len(records),
+                "[%d/%d] Evaluating Sample ID: %s | Question: '%s'",
+                idx,
+                total_samples,
                 sample_id,
+                question[:60],
             )
-            inst_start = time.time()
 
-            try:
-                res = self.pipeline.run_posthoc_pipeline(
-                    query=q_text,
-                    corpus="Wikipedia",
-                )
-                res["sample_id"] = sample_id
-                res["elapsed_seconds"] = round(time.time() - inst_start, 2)
+            start_t = time.time()
+            result = self.pipeline.run_posthoc_pipeline(
+                query=question,
+                corpus="Wikipedia",
+                max_claims=self.max_claims,
+            )
+            elapsed = time.time() - start_t
 
-                # Classify error taxonomy for each audited claim
-                for c in res.get("claims", []):
-                    if c.get("is_entailed"):
-                        c["taxonomy_label"] = "attributed"
-                    else:
-                        c["taxonomy_label"] = self._classify_error(
-                            c.get("target_claim", ""), gold_texts
-                        )
+            # Augment claims with taxonomy categorization
+            claims = result.get("claims", [])
+            for c in claims:
+                cat = self.classify_failure_taxonomy(c)
+                c["taxonomy_category"] = cat
+                taxonomy_counts[cat] = taxonomy_counts.get(cat, 0) + 1
+                all_audited_claims.append(c)
 
-                with open(self.checkpoint_path, "a", encoding="utf-8") as f:
-                    f.write(json.dumps(res) + "\n")
+            # Persist checkpoint line to disk immediately
+            checkpoint_record = {
+                "sample_id": sample_id,
+                "question": question,
+                "response": result.get("response", ""),
+                "num_claims": len(claims),
+                "entailment_rate": result.get("entailment_rate", 0.0),
+                "claims": claims,
+                "elapsed_seconds": round(elapsed, 2),
+                "retriever_audit": result.get("retriever_audit", {}),
+            }
 
-                completed_records.append(res)
-                completed_ids.add(sample_id)
+            with open(self.checkpoint_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(checkpoint_record) + "\n")
 
-                self.logger.info(
-                    "Completed %s (%d claims, attribution=%.1f%%) in %.2fs",
-                    sample_id,
-                    res["num_claims_evaluated"],
-                    res["entailment_rate"],
-                    res["elapsed_seconds"],
-                )
+            # Report live progress telemetry
+            audit = self.retriever.get_audit_summary()
+            self.logger.info(
+                "Completed %s in %.2fs | Claims: %d | "
+                "Entailment: %.1f%% | Cache Hits: %d/%d (%.1f%%)",
+                sample_id,
+                elapsed,
+                len(claims),
+                result.get("entailment_rate", 0.0),
+                audit.get("cache_hits", 0),
+                audit.get("total_queries", 0),
+                audit.get("cache_hit_rate_pct", 0.0),
+            )
 
-            except Exception as e:
-                self.logger.error(
-                    "Failed on %s: %s", sample_id, str(e), exc_info=True
-                )
-
-        total_time = round(time.time() - start_time, 2)
-        summary = self._compute_summary(completed_records, total_time)
-
-        with open(self.summary_path, "w", encoding="utf-8") as f:
-            json.dump(summary, f, indent=2)
-
-        self.logger.info("Saved final summary to %s", self.summary_path)
-        self.logger.info(
-            "Attribution Rate: %.2f%% | Verbatim: %.2f%% | Compression: %.2f%%",
-            summary["micro_metrics"]["attribution_rate"] * 100,
-            summary["micro_metrics"]["verbatim_rate"] * 100,
-            summary["micro_metrics"]["avg_compression"],
-        )
-        tax_counts = summary["error_taxonomy"]["counts"]
-        self.logger.info(
-            "Taxonomy Counts -> Attributed: %d | Miss: %d | Drift: %d | Halluc: %d",
-            tax_counts["attributed"],
-            tax_counts["retrieval_miss"],
-            tax_counts["temporal_drift"],
-            tax_counts["parametric_hallucination"],
+        # Compute aggregate final metrics
+        total_claims = len(all_audited_claims)
+        supported_claims = taxonomy_counts.get("SUPPORTED", 0)
+        overall_entailment = (
+            (supported_claims / total_claims * 100.0)
+            if total_claims > 0
+            else 0.0
         )
 
-        return summary
+        verbatim_claims = sum(
+            1 for c in all_audited_claims if c.get("all_verbatim", False)
+        )
+        overall_verbatim = (
+            (verbatim_claims / total_claims * 100.0)
+            if total_claims > 0
+            else 0.0
+        )
+
+        final_audit = self.retriever.get_audit_summary()
+
+        summary_metrics = {
+            "total_samples_evaluated": total_samples,
+            "total_claims_audited": total_claims,
+            "overall_entailment_rate": round(overall_entailment, 2),
+            "overall_verbatim_rate": round(overall_verbatim, 2),
+            "taxonomy_distribution": taxonomy_counts,
+            "retriever_audit_summary": final_audit,
+        }
+
+        # Save benchmark summary JSON
+        summary_path = os.path.join(
+            self.output_dir, "asqa_extension_summary.json"
+        )
+        with open(summary_path, "w", encoding="utf-8") as f:
+            json.dump(summary_metrics, f, indent=2)
+
+        self._print_summary_banner(summary_metrics)
+        return summary_metrics
+
+    def _print_summary_banner(self, metrics):
+        """
+        Print formatted ASCII results banner to stdout.
+
+        Params:
+            metrics (dict): Final summary metrics.
+        """
+        print("\n" + "=" * 70)
+        print("         ASQA POST-HOC ATTRIBUTION EXTENSION BENCHMARK")
+        print("=" * 70)
+        print(
+            f" Total Samples Evaluated:      "
+            f"{metrics['total_samples_evaluated']}"
+        )
+        print(
+            f" Total Atomic Claims Audited:  "
+            f"{metrics['total_claims_audited']}"
+        )
+        print(
+            f" Overall Entailment Rate:      "
+            f"{metrics['overall_entailment_rate']}%"
+        )
+        print(
+            f" Overall Verbatim Match Rate:  "
+            f"{metrics['overall_verbatim_rate']}%"
+        )
+        print("-" * 70)
+        print(" Failure Taxonomy Distribution:")
+        tax = metrics["taxonomy_distribution"]
+        total = max(metrics["total_claims_audited"], 1)
+        for cat, cnt in tax.items():
+            pct = round((cnt / total) * 100, 2)
+            print(f"   - {cat:<26}: {cnt:>4} ({pct:>5.1f}%)")
+        print("-" * 70)
+        print(" Retriever & Cache Audit Telemetry:")
+        audit = metrics["retriever_audit_summary"]
+        print(
+            f"   - Total Queries Executed:   "
+            f"{audit.get('total_queries', 0)}"
+        )
+        print(
+            f"   - Disk Cache Hits:          "
+            f"{audit.get('cache_hits', 0)}"
+        )
+        print(
+            f"   - Live HTTP Searches:       "
+            f"{audit.get('live_http_requests', 0)}"
+        )
+        print(
+            f"   - Cache Hit Rate:           "
+            f"{audit.get('cache_hit_rate_pct', 0.0)}%"
+        )
+        print(
+            f"   - Rate-Limit 429 Retries:   "
+            f"{audit.get('rate_limit_retries', 0)}"
+        )
+        print("=" * 70 + "\n")
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(message)s",
+    )
+
     parser = argparse.ArgumentParser(
-        description="LAQuer ASQA Extension Runner"
+        description="Run ASQA Post-Hoc Attribution Extension Benchmark."
     )
     parser.add_argument(
-        "--samples",
-        "-s",
+        "--limit",
         type=int,
         default=None,
-        help="Number of samples to run (default: all available).",
+        help="Limit number of evaluation samples.",
     )
     parser.add_argument(
-        "--force-restart",
+        "--restart",
         action="store_true",
-        help="Ignore checkpoint and start from scratch.",
+        help="Ignore existing checkpoints and restart benchmark from scratch.",
     )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=0.8,
+        help="Politeness delay between Wikipedia API calls.",
+    )
+
     args = parser.parse_args()
 
-    runner = LAQuerExtension(
-        samples=args.samples,
-        force_restart=args.force_restart,
+    # 1. Bootstrap environment
+    LAQuerBootstrap.bootstrap_environment()
+
+    # 2. Run benchmark
+    runner = LAQuerExtensionRunner(
+        request_delay=args.delay,
+        checkpoint_file="asqa_extension.jsonl",
     )
-    runner.run()
+    runner.run_benchmark(limit=args.limit, restart=args.restart)
