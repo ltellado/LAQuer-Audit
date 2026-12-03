@@ -1,26 +1,20 @@
 {
-  "total_instances": 50,
-  "total_claims": 175,
-  "runtime_seconds": 0.0,
-  "micro_metrics": {
-    "attribution_rate": 0.3543,
-    "verbatim_rate": 0.68,
-    "avg_compression": 60.5415
+  "total_samples_evaluated": 50,
+  "total_claims_audited": 182,
+  "overall_entailment_rate": 45.6,
+  "overall_verbatim_rate": 70.33,
+  "taxonomy_distribution": {
+    "SUPPORTED": 83,
+    "RETRIEVAL_MISS": 13,
+    "TEMPORAL_DRIFT": 11,
+    "PARAMETRIC_HALLUCINATION": 75
   },
-  "macro_metrics": {
-    "mean_instance_attribution": 37.5802
-  },
-  "error_taxonomy": {
-    "counts": {
-      "attributed": 62,
-      "retrieval_miss": 38,
-      "temporal_drift": 27,
-      "parametric_hallucination": 48
-    },
-    "proportions_of_unsupported": {
-      "retrieval_miss": 0.3363,
-      "temporal_drift": 0.2389,
-      "parametric_hallucination": 0.4248
-    }
+  "retriever_audit_summary": {
+    "total_queries": 182,
+    "cache_hits": 21,
+    "cache_misses": 161,
+    "cache_hit_rate_pct": 11.54,
+    "live_http_requests": 161,
+    "rate_limit_retries": 0
   }
 }
