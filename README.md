@@ -21,11 +21,16 @@ An OpenAI API key is required to query the generator, decomposer, and localizer 
 export OPENAI_API_KEY="sk-proj-..."
 ```
 
-### 2.3. Running setup.sh
-Execute the automated setup shell script to configure directories, clone required upstream repository assets, set script permissions, and install all Python dependencies from `requirements.txt`:
+### 2.3. Installing Python Dependencies
+Execute the automated setup shell script to set script permissions, and install all Python dependencies from `requirements.txt`:
 ```bash
 chmod +x setup.sh
 ./setup.sh
+```
+
+Alternatively, you can install all the Python dependencies manually by running:
+```bash
+pip install -q -r requirements.txt
 ```
 
 ---
@@ -34,7 +39,7 @@ chmod +x setup.sh
 The benchmark suite provides two experimental workflows.
 
 ### 3.1. Reproduction Experiment (LFQA Grounded Attribution Reproduction Benchmark)
-This experiment reproduces the results of the __Vanilla Generation \+ LLM Prompt-Based Localization on Long-Form Question Answering (LFQA)__ pipeline discussed in the paper, by evaluating fine-grained span attribution across 45 test instances from the LFQA dataset using content-grounded reference passages.
+This experiment reproduces the results of the __Vanilla Generation + LLM Prompt-Based Localization on Long-Form Question Answering (LFQA)__ pipeline discussed in the paper, by evaluating fine-grained span attribution across 45 test instances from the LFQA dataset using content-grounded reference passages.
 
 #### a. Test Run
 Execute a quick smoke test on 2 instances to verify data ingestion, span localization, and verifier scoring within 60–90 seconds:
